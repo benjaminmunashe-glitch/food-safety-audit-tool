@@ -1,0 +1,111 @@
+{
+  "generated_from": "DOHMH_Restaurant_Inspections_2026-12-02.csv",
+  "period": [
+    "2023-01-01",
+    "2026-11-30"
+  ],
+  "rows_used": 153852,
+  "inspections_used": 45494,
+  "metric": "share of Cycle Initial inspections with score >= 14",
+  "citywide_fail_rate": 0.3986,
+  "tier_thresholds_adj_rate": {
+    "medium_from_P50": 0.4186,
+    "high_from_P75": 0.4882,
+    "P90": 0.5739
+  },
+  "shrinkage_k": 30,
+  "history_relative_risk_fail_vs_pass": 1.801,
+  "history_factor_vs_city": {
+    "last_inspection_failed": 1.325,
+    "last_inspection_passed": 0.735
+  },
+  "heat_bands_t3_celsius": {
+    "<=10C": {
+      "temp_viol_rate": 0.3535,
+      "temp_factor": 0.91,
+      "fail_factor": 0.928,
+      "n": 10211
+    },
+    "10-20C": {
+      "temp_viol_rate": 0.3774,
+      "temp_factor": 0.971,
+      "fail_factor": 0.984,
+      "n": 12159
+    },
+    "20-25C": {
+      "temp_viol_rate": 0.3867,
+      "temp_factor": 0.995,
+      "fail_factor": 1.003,
+      "n": 8921
+    },
+    "25-28C": {
+      "temp_viol_rate": 0.4026,
+      "temp_factor": 1.036,
+      "fail_factor": 1.026,
+      "n": 6180
+    },
+    ">28C": {
+      "temp_viol_rate": 0.4419,
+      "temp_factor": 1.137,
+      "fail_factor": 1.092,
+      "n": 8023
+    }
+  },
+  "heat_band_edges_t3": [
+    10,
+    20,
+    25,
+    28
+  ],
+  "seasonality_fail_rate_by_month": {
+    "1": 0.3909,
+    "2": 0.3669,
+    "3": 0.3963,
+    "4": 0.3861,
+    "5": 0.4016,
+    "6": 0.4199,
+    "7": 0.4506,
+    "8": 0.4161,
+    "9": 0.4058,
+    "10": 0.3889,
+    "11": 0.379,
+    "12": 0.3619
+  },
+  "nyc311_7day_counts_by_borough": {
+    "Bronx": {
+      "median": 5.0,
+      "p90": 9.0
+    },
+    "Brooklyn": {
+      "median": 15.0,
+      "p90": 21.0
+    },
+    "Manhattan": {
+      "median": 23.0,
+      "p90": 32.0
+    },
+    "Queens": {
+      "median": 13.0,
+      "p90": 18.0
+    },
+    "Staten Island": {
+      "median": 1.0,
+      "p90": 4.0
+    }
+  },
+  "nyc311_predicts_failure": false,
+  "fast_food_cuisines": [
+    "Pizza",
+    "Chicken",
+    "Hamburgers",
+    "Sandwiches",
+    "Donuts",
+    "Tex-Mex",
+    "Hotdogs"
+  ],
+  "sources": {
+    "big_data": "NYC DOHMH Restaurant Inspection Results (43nn-pn8j), downloaded 2026-12-02",
+    "weather_history": "Open-Meteo archive API, CC BY 4.0",
+    "complaints_history": "NYC 311 Service Requests (erm2-nwe9), Food Poisoning"
+  }
+}

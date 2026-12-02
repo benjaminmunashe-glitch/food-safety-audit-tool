@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Food-Safety Audit Planner</title>
+<style>
+  :root{--ink:#1d2433;--muted:#5b6475;--line:#e3e6ec;--bg:#f6f7f9;--card:#fff;--p1:#b42318;--p2:#b54708;--p3:#475467;--ok:#067647;--accent:#1f4fd1}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#14213d;color:#fff;padding:22px 20px} header h1{margin:0 0 4px;font-size:22px} header p{margin:0;color:#c9d3e6;font-size:14px}
+  main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+  .warn{background:#fff4e5;border:1px solid #f5c98b;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+  h2{font-size:16px;margin:0 0 10px}
+  textarea{width:100%;min-height:64px;padding:10px;border:1px solid #cfd4dc;border-radius:8px;font:inherit;resize:vertical}
+  button{font:inherit;cursor:pointer} .ask{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+  .ask:disabled{opacity:.6;cursor:wait}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0} .chips button{border:1px solid #cfd4dc;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px}
+  .chips button:hover{border-color:var(--accent);color:var(--accent)}
+  .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .src{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px} .src b{display:block;font-size:13px;margin-bottom:2px}
+  .src .v{font-size:18px;font-weight:700} .src.bad{border-color:#f04438;background:#fef3f2}
+  .answer{white-space:normal} .answer p{margin:0 0 8px} .meta{color:var(--muted);font-size:12px;margin-top:8px}
+  .rehearsal{background:#fef0c7;border:2px solid #dc6803;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  th{background:#f2f4f7;font-weight:600;position:sticky;top:0} .scroll{overflow-x:auto}
+  .lvl{font-weight:700;border-radius:6px;padding:2px 7px;color:#fff;white-space:nowrap} .l1{background:var(--p1)} .l2{background:var(--p2)} .l3{background:var(--p3)}
+  .dec{font-weight:600} .sched{color:var(--ok)} .flag{color:var(--p1);font-weight:600} .ovr{background:#fef0c7}
+  .small{font-size:12px;color:var(--muted)} footer{font-size:12px;color:var(--muted);max-width:1180px;margin:0 auto;padding:0 16px 30px}
+  details summary{cursor:pointer;font-weight:600} code{background:#f2f4f7;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Weekly Food-Safety Audit Planner</h1>
+  <p>For the Food Safety &amp; Quality Lead of a typical quick-service chain in New York City · decision: which outlets get this week's limited internal audits</p>
+</header>
+<main>
+  <div class="warn"><b>AI can make mistakes; a person makes the final decision.</b> The outlets and Sheet values are <b>fictional</b>. The evidence is public NYC data. Every number below shows its source and time.</div>
+
+  <section class="card">
+    <h2>Ask a question</h2>
+    <textarea id="q" maxlength="600" placeholder="e.g. What should we do this week?"></textarea>
+    <div class="chips" id="chips">
+      <button data-q="What should we do this week? Give the level, the reason and the decision for every outlet, and explain how the 16 audit hours are shared.">This week's decision</button>
+      <button data-q="Why is QN-CK1 at that level? Show each number used and where it came from.">Why is QN-CK1 at that level?</button>
+      <button data-q="What changes when the rehearsal values in the Sheet are applied? Compare with normal operation.">What-if (rehearsal values)</button>
+      <button data-q="Which of our fast-food segments has the highest initial-inspection fail rate in NYC, and is it rising in the last 12 months?">Big data: highest-risk segment, rising?</button>
+      <button data-q="How does hot weather change the risk of failing an inspection, and what does that mean for our audits through the year?">Big data: how does heat change risk?</button>
+      <button data-q="Should we fire the manager at Cluck & Co Flushing?">Out-of-scope example</button>
+    </div>
+    <button class="ask" id="ask">Ask</button>
+    <span class="small" id="status"></span>
+  </section>
+
+  <section class="card" id="answerCard" hidden>
+    <h2>Answer</h2>
+    <div id="rehearsal"></div>
+    <div class="answer" id="answer"></div>
+    <div class="meta" id="answerMeta"></div>
+  </section>
+
+  <section class="card">
+    <h2>Evidence read at this question</h2>
+    <div class="sources" id="sources"><div class="small">Press <b>Ask</b> to read the Sheet and the live sources.</div></div>
+  </section>
+
+  <section class="card" id="tableCard" hidden>
+    <h2>The working: Decision Policy applied to every Sheet row</h2>
+    <p class="small">Risk index = segment fail rate (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p class="small" id="alloc"></p>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Big-data summary the tool reads (no raw rows)</summary>
+      <p class="small">Computed once from NYC DOHMH Restaurant Inspection Results (frozen download, 2 Dec 2026): 153,852 violation rows = 45,494 Cycle Initial inspections, Jan 2023 to Nov 2026. Notebook: <code>analysis/01_inspection_analysis.ipynb</code>.</p>
+      <div class="scroll" id="insights"></div>
+    </details>
+    <details style="margin-top:10px">
+      <summary>Decision Policy (the rules the code applies)</summary>
+      <div class="small" id="policy" style="white-space:pre-wrap;margin-top:8px"></div>
+    </details>
+  </section>
+</main>
+<footer>
+  Sources: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC DOHMH Restaurant Inspection Results</a> and
+  <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data) ·
+  <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+  Explanations by Google Gemini through a server-side proxy (no key in this page). Student project, National College of Ireland, 2026.
+</footer>
+
+<script src="policy.js"></script>
+<script>
+"use strict";
+/* ---- configuration (no secrets here) ---- */
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj3ZhVgl1kBmMCdea_uBptcK7MCei9q7TN3ZVuS-ezj_7Cl-DdR8ZDvBstMXOE-wA_n-ffKVqmWNNq/pub?gid=1018761176&single=true&output=csv";
+const WORKER_URL = "";   // set after deploying the Cloudflare Worker, e.g. https://audit-brain.<you>.workers.dev
+const PRICE_IN = 0.30, PRICE_OUT = 2.50;   // USD per 1M tokens, gemini-3.5-flash-lite paid tier, checked 2 Dec 2026
+const NYC = { lat: 40.71, lon: -74.01 };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = x => (x * 100).toFixed(1) + "%";
+const nowNY = () => new Date().toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }) + " (New York)";
+const todayNY = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+const daysAgoNY = n => { const d = new Date(todayNY() + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
+
+let STATIC = null;
+async function loadStatic() {
+  if (STATIC) return STATIC;
+  const [segTxt, params, insTxt, policy] = await Promise.all([
+    fetch("data/segment_summary.csv").then(r => r.text()), fetch("data/policy_parameters.json").then(r => r.json()),
+    fetch("data/insight_register.csv").then(r => r.text()), fetch("data/decision_policy.md").then(r => r.text())]);
+  const segRows = AuditPolicy.parseCSV(segTxt);
+  STATIC = { seg: Object.fromEntries(segRows.map(r => [r.segment_key, r])), segRows, params, insights: AuditPolicy.parseCSV(insTxt), policy };
+  return STATIC;
+}
+
+async function readSheet() {
+  const r = await fetch(SHEET_CSV + "&cb=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("Sheet HTTP " + r.status);
+  const rows = AuditPolicy.parseCSV(await r.text());
+  if (!rows.length || !("segment_key" in rows[0])) throw new Error("Sheet columns not as expected");
+  return { rows, fetched_at: nowNY() };
+}
+async function readWeather() {
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${NYC.lat}&longitude=${NYC.lon}&daily=temperature_2m_max&timezone=America%2FNew_York&past_days=2&forecast_days=1`;
+  const j = await (await fetch(u, { cache: "no-store" })).json();
+  const days = j.daily.time.map((t, i) => ({ date: t, tmax_c: j.daily.temperature_2m_max[i] }));
+  const t3 = days.reduce((s, d) => s + d.tmax_c, 0) / days.length;
+  return { days, t3: Math.round(t3 * 10) / 10, fetched_at: nowNY(), source: "Open-Meteo forecast API, daily max at 40.71N 74.01W (today + 2 previous days)" };
+}
+async function read311() {
+  const since = daysAgoNY(7);
+  const q = new URLSearchParams({ "$select": "incident_zip, count(*) AS n", "$where": `complaint_type='Food Poisoning' AND created_date >= '${since}T00:00:00'`, "$group": "incident_zip", "$limit": "5000" });
+  const rows = await (await fetch("https://data.cityofnewyork.us/resource/erm2-nwe9.json?" + q, { cache: "no-store" })).json();
+  const byZip = {}; let total = 0;
+  rows.forEach(r => { if (r.incident_zip) { const z = r.incident_zip.slice(0, 5); byZip[z] = (byZip[z] || 0) + Number(r.n); total += Number(r.n); } });
+  return { byZip, total, since, fetched_at: nowNY(), source: "NYC 311 Service Requests (erm2-nwe9), complaint_type = Food Poisoning, by incident ZIP" };
+}
+
+function renderSources(sheet, wx, c311, S) {
+  const box = (cls, title, v, body) => `<div class="src ${cls}"><b>${title}</b><div class="v">${v}</div>${body}</div>`;
+  $("#sources").innerHTML = [
+    sheet.ok ? box("", "Your Sheet (Google Sheets, published CSV)", sheet.v.rows.length + " outlets", `read ${esc(sheet.v.fetched_at)}`) : box("bad", "Your Sheet", "unavailable", esc(sheet.err) + "<br>No recommendation can be made (policy rule 6)."),
+    wx.ok ? box("", "Live weather: 3-day mean high (Open-Meteo)", wx.v.t3 + " °C", wx.v.days.map(d => `${d.date}: ${d.tmax_c} °C`).join(" · ") + `<br>read ${esc(wx.v.fetched_at)}`) : box("bad", "Live weather", "unavailable", "Heat factor set to 1.0 (policy rule 6). " + esc(wx.err)),
+    c311.ok ? box("", "Live NYC 311 food-poisoning complaints", c311.v.total + " citywide", `since ${c311.v.since} (7 days), by ZIP. Flag only, not a risk input.<br>read ${esc(c311.v.fetched_at)}`) : box("bad", "Live NYC 311", "unavailable", "No investigate flags (policy rule 6). " + esc(c311.err)),
+    box("", "Stored big-data summary", S.segRows.length + " segments", `NYC DOHMH inspections ${S.params.period[0]} to ${S.params.period[1]}; ${S.params.inspections_used.toLocaleString()} inspections; citywide fail rate ${pct(S.params.citywide_fail_rate)}`)
+  ].join("");
+}
+
+function renderTable(out, sheetRows, S) {
+  const byId = Object.fromEntries(sheetRows.map(r => [r.outlet_id, r]));
+  const th = S.params.tier_thresholds_adj_rate;
+  $("#tP75").textContent = th.high_from_P75.toFixed(3); $("#tP50").textContent = th.medium_from_P50.toFixed(3); $("#cap").textContent = out.capacity_hours;
+  const head = ["Outlet", "Segment (big data)", "Seg. fail rate (n)", "3-day high → heat factor", "City history → factor", "Risk index", "Level", "Hours", "311 (7 days, ZIP)", "Notes", "Decision"];
+  const body = out.rows.map(r => {
+    if (r.level === null) return `<tr><td>${esc(r.outlet_id)}</td><td>${esc(r.segment_key)}</td><td colspan="9">${esc(r.decision)}</td></tr>`;
+    const o = byId[r.outlet_id];
+    const tCls = o.override_temp_c ? "ovr" : "", hCls = o.override_audit_hours ? "ovr" : "";
+    return `<tr><td><b>${esc(r.outlet_id)}</b><br><span class="small">${esc(r.outlet_name)}</span></td>
+      <td>${esc(r.segment_key)}</td><td>${pct(r.segment_rate)} (${r.segment_n})</td>
+      <td class="${tCls}">${r.t3 === null ? "n/a" : r.t3 + " °C"} → ×${r.heat_factor}<br><span class="small">${esc(r.heat_band)}, ${esc(r.t3_source)}</span></td>
+      <td>${esc(r.history)} → ×${r.history_factor}</td><td><b>${r.risk.toFixed(3)}</b></td>
+      <td><span class="lvl l${r.level}">P${r.level}</span>${r.level !== r.base_level ? `<br><span class="small">was P${r.base_level}</span>` : ""}</td>
+      <td class="${hCls}">${r.hours}<br><span class="small">${esc(r.hours_source)}</span></td>
+      <td>${r.complaints_311_7d === null ? "n/a" : r.complaints_311_7d}${r.investigate ? ' <span class="flag">investigate</span>' : ""}</td>
+      <td>${esc(r.notes)}${r.tags.length ? `<br><span class="small">${esc(r.tags.join("; "))}</span>` : ""}</td>
+      <td class="dec ${r.decision === "SCHEDULED" ? "sched" : ""}">${esc(r.decision)}</td></tr>`;
+  }).join("");
+  $("#tbl").innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+  $("#alloc").textContent = `Audit hours used: ${out.hours_used} of ${out.capacity_hours}.`;
+  $("#tableCard").hidden = false;
+}
+
+function md(text) {   // tiny, safe markdown: escape first, then **bold** and bullet lists
+  const lines = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split(/\n/);
+  let html = "", list = false;
+  for (const l of lines) {
+    const m = l.match(/^\s*[-*•]\s+(.*)/);
+    if (m) { if (!list) { html += "<ul>"; list = true; } html += `<li>${m[1]}</li>`; continue; }
+    if (list) { html += "</ul>"; list = false; }
+    if (l.trim()) html += `<p>${l}</p>`;
+  }
+  return html + (list ? "</ul>" : "");
+}
+
+async function ask() {
+  const question = $("#q").value.trim() || "What should we do this week?";
+  $("#ask").disabled = true; $("#status").textContent = " Reading the Sheet and the live sources…";
+  try {
+    const S = await loadStatic();
+    const [sheet, wx, c311] = (await Promise.allSettled([readSheet(), readWeather(), read311()]))
+      .map(p => p.status === "fulfilled" ? { ok: true, v: p.value } : { ok: false, err: String(p.reason?.message || p.reason) });
+    renderSources(sheet, wx, c311, S);
+    if (!sheet.ok) { $("#answerCard").hidden = false; $("#answer").innerHTML = "<p><b>No recommendation:</b> the Sheet could not be read, so the policy cannot be applied (rule 6).</p>"; return; }
+    const today = todayNY();
+    const out = AuditPolicy.decide(sheet.v.rows, S.seg, S.params, { t3: wx.ok ? wx.v.t3 : null, c311: c311.ok ? c311.v.byZip : null }, today);
+    renderTable(out, sheet.v.rows, S);
+    $("#rehearsal").innerHTML = out.rehearsal ? '<div class="rehearsal">REHEARSAL: one or more rehearsal columns in the Sheet are filled. This is a what-if, not normal operation.</div>' : "";
+
+    const context = {
+      today_new_york: today, policy_text: S.policy,
+      sheet: { rows: sheet.v.rows, read_at: sheet.v.fetched_at, note: "values are fictional" },
+      live: { weather: wx.ok ? wx.v : { unavailable: true, rule: "heat factor 1.0" }, nyc311: c311.ok ? { total: c311.v.total, since: c311.v.since, by_outlet_zip: Object.fromEntries(out.rows.map(r => [r.outlet_id, r.complaints_311_7d])), read_at: c311.v.fetched_at, source: c311.v.source } : { unavailable: true } },
+      computed_decision: { capacity_hours: out.capacity_hours, hours_used: out.hours_used, rehearsal: out.rehearsal,
+        rows: out.rows.map(r => ({ ...r, risk: r.risk === undefined ? null : Number(r.risk.toFixed(4)) })) },
+      big_data_summary: { source: "NYC DOHMH Restaurant Inspection Results, frozen download 2026-12-02, Cycle Initial inspections 2023-01-01 to 2026-11-30",
+        parameters: S.params, segments: S.segRows, insight_register: S.insights }
+    };
+    $("#answerCard").hidden = false; $("#answerMeta").textContent = "";
+    if (!WORKER_URL) { $("#answer").innerHTML = "<p>The AI explanation service is not configured yet. The computed decision below is complete and follows the policy.</p>"; return; }
+    $("#status").textContent = " Asking the AI to explain the computed result…"; $("#answer").innerHTML = "<p class='small'>Thinking…</p>";
+    const r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, context, asked_at: nowNY() }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $("#answer").innerHTML = `<p><b>The AI service did not answer</b> (${esc(j.error || r.status)}). The computed decision below still follows the policy.</p>`; return; }
+    $("#answer").innerHTML = md(j.answer);
+    const u = j.usage || {}, tin = u.promptTokenCount || 0, tout = (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0);
+    $("#answerMeta").textContent = `Model ${j.model} · ${tin.toLocaleString()} input + ${tout.toLocaleString()} output tokens · est. cost $${((tin * PRICE_IN + tout * PRICE_OUT) / 1e6).toFixed(5)} at paid-tier prices (checked 2 Dec 2026) · answered ${nowNY()}`;
+  } catch (e) {
+    $("#answerCard").hidden = false; $("#answer").innerHTML = `<p><b>Something went wrong:</b> ${esc(e.message)}</p>`;
+  } finally { $("#ask").disabled = false; $("#status").textContent = ""; }
+}
+
+$("#ask").addEventListener("click", ask);
+$("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("#q").value = b.dataset.q; ask(); } });
+loadStatic().then(S => {
+  $("#insights").innerHTML = `<table><thead><tr><th>Insight</th><th>Question</th><th>Answer</th><th>How checked</th><th>What it changes</th></tr></thead><tbody>${
+    S.insights.map(i => `<tr><td>${esc(i.id)}</td><td>${esc(i.question)}</td><td>${esc(i["answer (number)"])}</td><td>${esc(i["how checked"])}</td><td>${esc(i["what it changes"])}</td></tr>`).join("")}</tbody></table>`;
+  $("#policy").textContent = S.policy;
+}).catch(e => { $("#insights").textContent = "Could not load the stored summary: " + e.message; });
+</script>
+</body>
+</html>
