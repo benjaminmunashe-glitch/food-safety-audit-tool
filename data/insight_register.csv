@@ -1,7 +1,7 @@
 id,question,answer (number),how checked,what it changes
-I1 scale,Does failure vary by time of year?,Peak month 7 45.1% vs month 12 36.2%,46k inspections by month; repeated per year,Audit capacity should rise into summer
+I1 scale,Does failure vary by time of year?,Peak month 7 45.1% vs month 12 36.2%,46k inspections by month; repeated per year,"Summer raises risk through the heat factor, so the ranking shifts; weekly capacity stays fixed at 16 h"
 I2 scale,Does heat raise temperature-control violations?,35.4% (3-day high <=10C) -> 44.2% (>28C),Held within June-August and against monthly normals,Live forecast sets a heat factor in the policy
-I3,Is fast food one risk level?,"Pizza 42.1%, Chicken 37.3%, Sandwiches 33.2%, Tex-Mex 23.5%, Hotdogs 21.7%, Hamburgers 21.5%, Donuts 17.7%",Wilson CIs; standardised to borough x month mix,"Rank outlets by segment, not by 'fast food'"
+I3,Is fast food one risk level?,"Raw rates: Pizza 42.1%, Chicken 37.3%, Sandwiches 33.2%, Tex-Mex 23.5%, Hotdogs 21.7%, Hamburgers 21.5%, Donuts 17.7%","Wilson CIs; also standardised to the citywide borough x month mix (Pizza 42.6% vs Hamburgers 21.3%), gap holds","Rank outlets by segment, not by 'fast food'"
 I4 misleading,Are inspections surging? Are most places clean?,Rows 2026/2023 = 2.66x (artefact); 87% of grades are A but 40% fail first visit,Publisher's scope statement; grade-band crosstab,"Use initial-inspection score, not grades or row counts"
 I5,Does a past failure predict the next one?,52.8% after a fail vs 29.3% after a pass (1.80x),Consecutive initial inspections per restaurant,Sheet holds each outlet's last city score; a fail raises priority
 I6 check,Do 311 complaint spikes predict failure?,40.1% after a spike vs 39.8%; ZIP level flat,Borough P90 spikes and ZIP 14-day counts,311 is not used for risk ranking
