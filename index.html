@@ -215,6 +215,11 @@ async function ask() {
     const today = todayNY();
     const out = AuditPolicy.decide(sheet.v.rows, S.seg, S.params, { t3: wx.ok ? wx.v.t3 : null, c311: c311.ok ? c311.v.byZip : null }, today);
     renderTable(out, sheet.v.rows, S);
+    // In a rehearsal, also compute normal operation (same Sheet and live data, rehearsal columns ignored) so the what-if can be compared
+    const normal = out.rehearsal ? AuditPolicy.decide(sheet.v.rows.map(r => ({ ...r, override_temp_c: "", override_audit_hours: "" })), S.seg, S.params,
+      { t3: wx.ok ? wx.v.t3 : null, c311: c311.ok ? c311.v.byZip : null }, today) : null;
+    const slim = o => ({ capacity_hours: o.capacity_hours, hours_used: o.hours_used,
+      rows: o.rows.map(r => ({ outlet_id: r.outlet_id, level: r.level, risk: r.risk === undefined ? null : Number(r.risk.toFixed(4)), heat_factor: r.heat_factor, t3: r.t3, hours: r.hours, decision: r.decision })) });
     $("#rehearsal").innerHTML = out.rehearsal ? '<div class="rehearsal">REHEARSAL: one or more rehearsal columns in the Sheet are filled. This is a what-if, not normal operation.</div>' : "";
 
     const context = {
@@ -223,6 +228,7 @@ async function ask() {
       live: { weather: wx.ok ? wx.v : { unavailable: true, rule: "heat factor 1.0" }, nyc311: c311.ok ? { total: c311.v.total, since: c311.v.since, newest_complaint: c311.v.newest, by_outlet_zip: Object.fromEntries(out.rows.map(r => [r.outlet_id, r.complaints_311_7d])), read_at: c311.v.fetched_at, source: c311.v.source } : { unavailable: true } },
       computed_decision: { capacity_hours: out.capacity_hours, hours_used: out.hours_used, rehearsal: out.rehearsal,
         rows: out.rows.map(r => ({ ...r, risk: r.risk === undefined ? null : Number(r.risk.toFixed(4)) })) },
+      ...(normal ? { normal_operation_for_comparison: { note: "Same Sheet and live data with the rehearsal columns ignored; computed by the page for comparison only", ...slim(normal) } } : {}),
       big_data_summary: { source: "NYC DOHMH Restaurant Inspection Results, frozen download 2026-12-02, Cycle Initial inspections 2023-01-01 to 2026-11-30",
         parameters: S.params, segments: S.segRows, insight_register: S.insights }
     };
