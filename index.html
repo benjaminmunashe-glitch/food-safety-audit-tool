@@ -4,91 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekly Food-Safety Audit Planner</title>
+<meta name="description" content="Ranks a quick-service chain's New York outlets for this week's food-safety audits, using NYC inspection big data, live weather and 311 complaints.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  :root{--ink:#1d2433;--muted:#5b6475;--line:#e3e6ec;--bg:#f6f7f9;--card:#fff;--p1:#b42318;--p2:#b54708;--p3:#475467;--ok:#067647;--accent:#1f4fd1}
-  *{box-sizing:border-box} body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-  header{background:#14213d;color:#fff;padding:22px 20px} header h1{margin:0 0 4px;font-size:22px} header p{margin:0;color:#c9d3e6;font-size:14px}
-  main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
-  .warn{background:#fff4e5;border:1px solid #f5c98b;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
-  h2{font-size:16px;margin:0 0 10px}
-  textarea{width:100%;min-height:64px;padding:10px;border:1px solid #cfd4dc;border-radius:8px;font:inherit;resize:vertical}
-  button{font:inherit;cursor:pointer} .ask{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
-  .ask:disabled{opacity:.6;cursor:wait}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0} .chips button{border:1px solid #cfd4dc;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px}
-  .chips button:hover{border-color:var(--accent);color:var(--accent)}
-  .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-  .src{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px} .src b{display:block;font-size:13px;margin-bottom:2px}
-  .src .v{font-size:18px;font-weight:700} .src.bad{border-color:#f04438;background:#fef3f2}
-  .answer{white-space:normal} .answer p{margin:0 0 8px} table.ans{border-collapse:collapse;margin:6px 0 12px;font-size:14px;width:100%} table.ans th,table.ans td{border:1px solid #d9dde3;padding:5px 8px;text-align:left;vertical-align:top} table.ans th{background:#f3f5f8} .meta{color:var(--muted);font-size:12px;margin-top:8px}
-  .rehearsal{background:#fef0c7;border:2px solid #dc6803;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600}
-  table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
-  th{background:#f2f4f7;font-weight:600;position:sticky;top:0} .scroll{overflow-x:auto}
-  .lvl{font-weight:700;border-radius:6px;padding:2px 7px;color:#fff;white-space:nowrap} .l1{background:var(--p1)} .l2{background:var(--p2)} .l3{background:var(--p3)}
-  .dec{font-weight:600} .sched{color:var(--ok)} .flag{color:var(--p1);font-weight:600} .ovr{background:#fef0c7}
-  .small{font-size:12px;color:var(--muted)} footer{font-size:12px;color:var(--muted);max-width:1180px;margin:0 auto;padding:0 16px 30px}
-  details summary{cursor:pointer;font-weight:600} code{background:#f2f4f7;padding:1px 4px;border-radius:4px}
+  :root{
+    --ink:#16263A;--body:#3C4A5E;--muted:#5E6B7D;--line:#E6E9EF;--bg:#FFFBF4;--card:#FFFFFF;
+    --green:#0E7C55;--green-d:#0A6345;--green-50:#E8F6EF;--coral:#E0533D;--sun:#FFB238;--sky:#EAF5FF;--blue:#1F66C1;
+    --p1:#C8321F;--p2:#B54708;--p3:#4F5B6D;--ok:#0E7C55;--shadow:0 1px 2px rgba(22,38,58,.06),0 8px 24px rgba(22,38,58,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg)}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);margin:0}
+  a{color:var(--blue)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:17px}
+  .brand .logo{width:32px;height:32px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+  .topbar nav{display:flex;gap:4px;margin-left:auto}
+  .topbar nav a{color:var(--body);text-decoration:none;font-size:14px;font-weight:500;padding:7px 11px;border-radius:8px}
+  .topbar nav a:hover{background:#F2EDE3;color:var(--ink)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green-d);background:var(--green-50);border-radius:999px;padding:5px 11px}
+  .live i{width:8px;height:8px;border-radius:50%;background:#18A86B;box-shadow:0 0 0 0 rgba(24,168,107,.5);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,168,107,.45)}70%{box-shadow:0 0 0 8px rgba(24,168,107,0)}100%{box-shadow:0 0 0 0 rgba(24,168,107,0)}}
+
+  /* hero banner */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#D8EEFF 0%,#EEF7FF 62%,#FFF4E2 100%);border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;min-height:460px;padding-top:40px}
+  .hero .copy{align-self:center;padding-bottom:56px}
+  .hero .art{align-self:end;margin-right:-20px}
+  .hero img.banner{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 95%,transparent 100%)}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d);background:var(--green-50);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+  .hero h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+  .hero h1 em{font-style:normal;color:var(--coral)}
+  .hero p.lead{font-size:18px;color:var(--body);margin:0 0 24px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{font:600 15px/1 Inter,sans-serif;border-radius:10px;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent}
+  .btn.primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(14,124,85,.25)}
+  .btn.primary:hover{background:var(--green-d)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:#D9DEE6}
+  .btn.ghost:hover{border-color:var(--ink)}
+
+  /* stats + steps */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-28px 0 0;position:relative;z-index:2}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+  .stat .n{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:32px;font-weight:800;color:var(--ink);line-height:1.1}
+  .stat .n.c{color:var(--coral)} .stat .n.g{color:var(--green)} .stat .n.b{color:var(--blue)}
+  .stat p{margin:6px 0 0;font-size:14px;color:var(--body)}
+  .stat small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+  .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:44px 0 14px}
+  .section-h h2{font-size:24px}
+  .section-h p{margin:0;color:var(--muted);font-size:14px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+  .step .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+  .step h3{font-size:16px;margin-bottom:4px}
+  .step p{margin:0;font-size:14px}
+  .step .tag{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--muted)}
+  .ic.g{background:var(--green-50)} .ic.s{background:#FFF3DC} .ic.b{background:#E7F0FC} .ic.c{background:#FDECE8}
+
+  main{padding:0 0 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .card > h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  .card > h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--green)}
+
+  /* ask */
+  .askcard{border:2px solid #CDEBDD;background:linear-gradient(180deg,#FFFFFF 0%,#F7FCF9 100%)}
+  .warn{display:flex;gap:10px;align-items:flex-start;background:#FFF6E6;border:1px solid #F7D9A6;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#5A3D0C}
+  textarea{width:100%;min-height:72px;padding:12px 14px;border:1.5px solid #D3D9E1;border-radius:12px;font:inherit;resize:vertical;background:#fff;color:var(--ink)}
+  textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(14,124,85,.12)}
+  button{font:inherit;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+  .chips button{border:1.5px solid #D9DEE6;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--ink);transition:all .15s}
+  .chips button:hover{border-color:var(--green);color:var(--green-d);background:var(--green-50)}
+  .askrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ask{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(14,124,85,.25)}
+  .ask:hover{background:var(--green-d)}
+  .ask:disabled{opacity:.7;cursor:wait}
+  .busy #status::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2.5px solid #BFE3D2;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* this week at a glance */
+  .glance{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+  .meter{background:var(--green-50);border-radius:14px;padding:16px}
+  .meter .big{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:36px;font-weight:800;color:var(--green-d);line-height:1}
+  .bar{height:10px;border-radius:99px;background:#CFE9DC;margin:10px 0 8px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--green);border-radius:99px}
+  .meter p{margin:6px 0 0;font-size:13px;color:var(--body)}
+  .outlets{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+  .ocard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;border-left:5px solid var(--p3)}
+  .ocard.s1{border-left-color:var(--p1)} .ocard.s2{border-left-color:var(--p2)}
+  .ocard.go{background:#FBFEFC}
+  .ocard .id{font-weight:700;color:var(--ink);font-size:15px}
+  .ocard .nm{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .ocard .d{font-size:13px;font-weight:600;margin-top:6px}
+  .ocard.go .d{color:var(--ok)}
+  .sublabel{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px}
+
+  .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .src{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;background:#fff;border-top:4px solid var(--green)}
+  .src:nth-child(2){border-top-color:var(--sun)} .src:nth-child(3){border-top-color:var(--coral)} .src:nth-child(4){border-top-color:var(--blue)}
+  .src b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink)}
+  .src .v{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;font-weight:800;color:var(--ink);margin-bottom:4px}
+  .src.bad{border-color:#F5B5AC;border-top-color:var(--coral);background:#FEF3F2}
+  .answer{white-space:normal;font-size:15px} .answer p{margin:0 0 10px} .answer ul{margin:0 0 10px;padding-left:22px}
+  table.ans{border-collapse:separate;border-spacing:0;margin:8px 0 14px;font-size:14px;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table.ans th,table.ans td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  table.ans th{background:#F4F7F5;color:var(--ink)} table.ans tr:last-child td{border-bottom:0}
+  .meta{color:var(--muted);font-size:12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .rehearsal{background:#FEF0C7;border:2px solid #DC6803;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;color:#7A2E0E}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  #tbl th{background:#F6F4EF;font-weight:600;color:var(--ink);position:sticky;top:0}
+  #tbl tbody tr:hover{background:#FBFAF6}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  .lvl{font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;white-space:nowrap;font-size:12px} .l1{background:var(--p1)} .l2{background:var(--p2)} .l3{background:var(--p3)}
+  .dec{font-weight:600} .sched{color:var(--ok)} .flag{color:var(--p1);font-weight:600} .ovr{background:#FEF0C7}
+  .small{font-size:13px;color:var(--muted)}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  details + details{margin-top:10px}
+  details summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  code{background:#F2F4F7;padding:1px 5px;border-radius:5px;font-size:.92em}
+  footer{border-top:1px solid var(--line);background:#FFF6E8;font-size:13px;color:var(--muted)}
+  footer .wrap{padding:24px 20px 34px}
+
+  @media (max-width:900px){
+    .stats,.steps{grid-template-columns:repeat(2,1fr)}
+    .glance{grid-template-columns:1fr}
+    .hero h1{font-size:36px}
+    .hero .wrap{grid-template-columns:1fr}
+    .hero .art{order:-1;margin:0 -20px}
+    .hero .copy{padding-bottom:48px}
+    .topbar nav{display:none}
+  }
+  @media (max-width:640px){
+    .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:18px}
+    .hero .art{order:-1;margin:0 -20px}
+    .hero img.banner{-webkit-mask-image:none;mask-image:none}
+    .hero .copy{padding-bottom:44px}
+    .stats{margin-top:16px}
+    .stats,.steps{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Weekly Food-Safety Audit Planner</h1>
-  <p>For the Food Safety &amp; Quality Lead of a typical quick-service chain in New York City · decision: which outlets get this week's limited internal audits</p>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Weekly Food-Safety Audit Planner, top of page">
+      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 12.5l2.2 2.2 4.8-5"/></svg></span>
+      Audit Planner
+    </a>
+    <nav aria-label="Page sections"><a href="#askSection">Ask</a><a href="#how">How it decides</a><a href="#evidence">Evidence</a><a href="#method">Method</a></nav>
+    <span class="live"><i></i>Live data</span>
+  </div>
 </header>
-<main>
-  <div class="warn"><b>AI can make mistakes; a person makes the final decision.</b> The outlets and Sheet values are <b>fictional</b>. The evidence is public NYC data. Every number below shows its source and time.</div>
 
-  <section class="card">
-    <h2>Ask a question</h2>
-    <textarea id="q" maxlength="600" placeholder="e.g. What should we do this week?"></textarea>
-    <div class="chips" id="chips">
-      <button data-q="What should we do this week? Give the level, the reason and the decision for every outlet, and explain how the 16 audit hours are shared.">This week's decision</button>
-      <button data-q="Why is QN-CK1 at that level? Show each number used and where it came from.">Why is QN-CK1 at that level?</button>
-      <button data-q="What changes when the rehearsal values in the Sheet are applied? Compare with normal operation.">What-if (rehearsal values)</button>
-      <button data-q="Which of our fast-food segments has the highest initial-inspection fail rate in NYC, and is it rising in the last 12 months?">Big data: highest-risk segment, rising?</button>
-      <button data-q="How does hot weather change the risk of failing an inspection, and what does that mean for our audits through the year?">Big data: how does heat change risk?</button>
-      <button data-q="Should we fire the manager at Cluck & Co Flushing?">Out-of-scope example</button>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow">Food Safety &amp; Quality · New York City</span>
+      <h1>Which outlets get this week’s <em>food-safety audits?</em></h1>
+      <p class="lead">One auditor, 16 hours, nine outlets. The planner reads your Sheet, live weather and 311 complaints, applies a Decision Policy built from <b>45,494 NYC inspections</b>, and explains every number it used.</p>
+      <div class="cta">
+        <button class="btn primary" id="heroAsk" type="button">Get this week’s plan →</button>
+        <a class="btn ghost" href="#how">How it decides</a>
+      </div>
     </div>
-    <button class="ask" id="ask">Ask</button>
-    <span class="small" id="status"></span>
-  </section>
+    <div class="art"><img class="banner" src="assets/banner.svg" alt="Illustration: a New York skyline behind five fast-food storefronts (pizza, chicken, donuts, burgers, tacos), each with an audit priority pin; a hot sun and thermometer; an audit clipboard."></div>
+  </div>
+</section>
 
-  <section class="card" id="answerCard" hidden>
-    <h2>Answer</h2>
-    <div id="rehearsal"></div>
-    <div class="answer" id="answer"></div>
-    <div class="meta" id="answerMeta"></div>
-  </section>
+<main>
+  <div class="wrap">
+    <div class="stats" aria-label="Key findings from the NYC data">
+      <div class="stat"><div class="n c">39.9%</div><p>of first city inspections fail (score 14 or more)</p><small>45,494 inspections, 2023–2026</small></div>
+      <div class="stat"><div class="n">1.80×</div><p>more likely to fail again after a failed visit</p><small>52.8% vs 29.3%</small></div>
+      <div class="stat"><div class="n g">42.1% vs 21.5%</div><p>pizza vs burgers: “fast food” is not one risk</p><small>first-inspection fail rate</small></div>
+      <div class="stat"><div class="n b">35.7%</div><p>of failures caught by the top-ranked quarter (25% by chance)</p><small>back-test on 21,732 later inspections</small></div>
+    </div>
 
-  <section class="card">
-    <h2>Evidence read at this question</h2>
-    <div class="sources" id="sources"><div class="small">Press <b>Ask</b> to read the Sheet and the live sources.</div></div>
-  </section>
+    <div class="section-h" id="how"><h2>How it decides</h2><p>The code makes the ranking; the AI only explains it. A person makes the final call.</p></div>
+    <div class="steps">
+      <div class="step"><span class="tag">1</span><div class="ic g"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h3>Your Sheet</h3><p>Each outlet’s segment, last city score, hours needed and notes (HOLD, ESCALATE).</p></div>
+      <div class="step"><span class="tag">2</span><div class="ic s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C77700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Live signals</h3><p>3-day mean high from Open-Meteo; NYC 311 food-poisoning complaints by ZIP, as a flag only.</p></div>
+      <div class="step"><span class="tag">3</span><div class="ic b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F66C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Decision Policy</h3><p>Risk = segment rate × heat factor × history factor. P1, P2, P3, then 16 hours allocated by risk.</p></div>
+      <div class="step"><span class="tag">4</span><div class="ic c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8321F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>AI explains</h3><p>GPT-6 Luna answers your question using only these numbers, and names each source.</p></div>
+    </div>
 
-  <section class="card" id="tableCard" hidden>
-    <h2>The working: Decision Policy applied to every Sheet row</h2>
-    <p class="small">Risk index = segment fail rate, adjusted for small samples (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
-    <div class="scroll"><table id="tbl"></table></div>
-    <p class="small" id="alloc"></p>
-  </section>
+    <div class="section-h" id="askSection"><h2>Ask the planner</h2><p>Every answer reads the Sheet and live data again.</p></div>
+    <section class="card askcard">
+      <div class="warn"><span aria-hidden="true">⚠️</span><div><b>AI can make mistakes; a person makes the final decision.</b> The outlets and Sheet values are <b>fictional</b>. The evidence is public NYC data. Every number shows its source and time.</div></div>
+      <label for="q" class="small" style="display:block;margin-bottom:6px;font-weight:600;color:var(--ink)">Your question</label>
+      <textarea id="q" maxlength="600" placeholder="e.g. What should we do this week?"></textarea>
+      <div class="chips" id="chips">
+        <button data-q="What should we do this week? Give the level, the reason and the decision for every outlet, and explain how the 16 audit hours are shared.">This week's decision</button>
+        <button data-q="Why is QN-CK1 at that level? Show each number used and where it came from.">Why is QN-CK1 at that level?</button>
+        <button data-q="What changes when the rehearsal values in the Sheet are applied? Compare with normal operation.">What-if (rehearsal values)</button>
+        <button data-q="Which of our fast-food segments has the highest initial-inspection fail rate in NYC, and is it rising in the last 12 months?">Big data: highest-risk segment, rising?</button>
+        <button data-q="How does hot weather change the risk of failing an inspection, and what does that mean for our audits through the year?">Big data: how does heat change risk?</button>
+        <button data-q="Should we fire the manager at Cluck & Co Flushing?">Out-of-scope example</button>
+      </div>
+      <div class="askrow"><button class="ask" id="ask">Ask</button><span class="small" id="status"></span></div>
+    </section>
 
-  <section class="card">
-    <details>
-      <summary>Big-data summary the tool reads (no raw rows)</summary>
-      <p class="small">Computed once from NYC DOHMH Restaurant Inspection Results (frozen download, 2 Dec 2026): 153,852 violation rows = 45,494 Cycle Initial inspections, Jan 2023 to Nov 2026. Notebook: <code>analysis/01_inspection_analysis.ipynb</code>.</p>
-      <div class="scroll" id="insights"></div>
-    </details>
-    <details style="margin-top:10px">
-      <summary>Decision Policy (the rules the code applies)</summary>
-      <div class="small" id="policy" style="white-space:pre-wrap;margin-top:8px"></div>
-    </details>
-  </section>
+    <section class="card" id="glanceCard" hidden>
+      <h2><span class="dot"></span>This week at a glance</h2>
+      <div class="glance">
+        <div class="meter"><div class="sublabel" style="margin-top:0">Audit hours</div><div class="big" id="gHours"></div><div class="bar"><span id="gBar"></span></div><p id="gWx"></p></div>
+        <div><div class="sublabel" style="margin-top:0">Audit this week</div><div class="outlets" id="gGo"></div><div class="sublabel" style="margin-top:14px">Not this week</div><div class="outlets" id="gWait"></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="answerCard" hidden>
+      <h2><span class="dot" style="background:var(--coral)"></span>Answer</h2>
+      <div id="rehearsal"></div>
+      <div class="answer" id="answer"></div>
+      <div class="meta" id="answerMeta"></div>
+    </section>
+
+    <section class="card" id="evidence">
+      <h2><span class="dot" style="background:var(--sun)"></span>Evidence read at this question</h2>
+      <div class="sources" id="sources"><div class="small">Press <b>Ask</b> to read the Sheet and the live sources.</div></div>
+    </section>
+
+    <section class="card" id="tableCard" hidden>
+      <h2><span class="dot" style="background:var(--blue)"></span>The working: Decision Policy applied to every Sheet row</h2>
+      <p class="small">Risk index = segment fail rate, adjusted for small samples (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
+      <div class="scroll"><table id="tbl"></table></div>
+      <p class="small" id="alloc"></p>
+    </section>
+
+    <section class="card" id="method">
+      <h2><span class="dot" style="background:var(--p3)"></span>Method and data</h2>
+      <details>
+        <summary>Big-data summary the tool reads (no raw rows)</summary>
+        <p class="small">Computed once from NYC DOHMH Restaurant Inspection Results (frozen download, 2 Dec 2026): 153,852 violation rows = 45,494 Cycle Initial inspections, Jan 2023 to Nov 2026. Notebook: <code>analysis/01_inspection_analysis.ipynb</code>.</p>
+        <div class="scroll" id="insights"></div>
+      </details>
+      <details>
+        <summary>Decision Policy (the rules the code applies)</summary>
+        <div class="small" id="policy" style="white-space:pre-wrap;margin-top:8px"></div>
+      </details>
+    </section>
+  </div>
 </main>
 <footer>
+  <div class="wrap">
   Sources: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC DOHMH Restaurant Inspection Results</a> and
   <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data) ·
   <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
-  Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page). Student project, National College of Ireland, 2026.
+  Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page). Banner illustration drawn for this project. Student project, National College of Ireland, 2026.
+  </div>
 </footer>
 
 <script src="policy.js"></script>
@@ -173,6 +344,21 @@ function renderTable(out, sheetRows, S) {
   $("#tbl").innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
   $("#alloc").textContent = `Audit hours used: ${out.hours_used} of ${out.capacity_hours}.`;
   $("#tableCard").hidden = false;
+  renderGlance(out);
+}
+
+function renderGlance(out) {   // summary cards built from the same computed result as the table
+  const card = (r, go) => `<div class="ocard ${go ? "go " : ""}s${r.level ?? 3}"><div class="id">${esc(r.outlet_id)} ${r.level ? `<span class="lvl l${r.level}">P${r.level}</span>` : ""}</div>
+    <div class="nm">${esc(r.outlet_name || r.segment_key)}</div>
+    <div class="small">${r.risk === undefined ? "" : "risk " + r.risk.toFixed(3) + " · "}${r.hours ?? "?"} h</div><div class="d">${esc(r.decision)}</div></div>`;
+  const go = out.rows.filter(r => r.decision === "SCHEDULED"), wait = out.rows.filter(r => r.decision !== "SCHEDULED");
+  $("#gGo").innerHTML = go.length ? go.map(r => card(r, true)).join("") : '<div class="small">No outlet scheduled.</div>';
+  $("#gWait").innerHTML = wait.map(r => card(r, false)).join("");
+  $("#gHours").textContent = `${out.hours_used} of ${out.capacity_hours} h`;
+  $("#gBar").style.width = Math.min(100, 100 * out.hours_used / (out.capacity_hours || 1)) + "%";
+  const w = out.rows.find(r => r.t3 !== undefined && r.t3 !== null);
+  $("#gWx").textContent = w ? `3-day mean high ${w.t3} °C → ${w.heat_band} band, heat factor ×${w.heat_factor}` : "Live weather unavailable: heat factor 1.0";
+  $("#glanceCard").hidden = false;
 }
 
 function md(text) {   // tiny, safe markdown: escape first, then **bold**, `code`, headings, bullet lists and pipe tables
@@ -205,7 +391,7 @@ function md(text) {   // tiny, safe markdown: escape first, then **bold**, `code
 
 async function ask() {
   const question = $("#q").value.trim() || "What should we do this week?";
-  $("#ask").disabled = true; $("#status").textContent = " Reading the Sheet and the live sources…";
+  $("#ask").disabled = true; document.body.classList.add("busy"); $("#status").textContent = " Reading the Sheet and the live sources…";
   try {
     const S = await loadStatic();
     const [sheet, wx, c311] = (await Promise.allSettled([readSheet(), readWeather(), read311()]))
@@ -243,10 +429,14 @@ async function ask() {
     $("#answerMeta").textContent = `Model ${j.model} · ${tin.toLocaleString()} input + ${tout.toLocaleString()} output tokens · est. cost $${((tin * PRICE_IN + tout * PRICE_OUT) / 1e6).toFixed(5)} at OpenAI Standard prices (checked 3 Dec 2026) · answered ${nowNY()}`;
   } catch (e) {
     $("#answerCard").hidden = false; $("#answer").innerHTML = `<p><b>Something went wrong:</b> ${esc(e.message)}</p>`;
-  } finally { $("#ask").disabled = false; $("#status").textContent = ""; }
+  } finally { $("#ask").disabled = false; document.body.classList.remove("busy"); $("#status").textContent = ""; }
 }
 
 $("#ask").addEventListener("click", ask);
+$("#heroAsk").addEventListener("click", () => {
+  $("#q").value = document.querySelector("#chips button").dataset.q;
+  document.getElementById("askSection").scrollIntoView({ behavior: "smooth" }); ask();
+});
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("#q").value = b.dataset.q; ask(); } });
 loadStatic().then(S => {
   $("#insights").innerHTML = `<table><thead><tr><th>Insight</th><th>Question</th><th>Answer</th><th>How checked</th><th>What it changes</th></tr></thead><tbody>${
