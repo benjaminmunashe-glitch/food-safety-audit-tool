@@ -67,7 +67,7 @@
 
   <section class="card" id="tableCard" hidden>
     <h2>The working: Decision Policy applied to every Sheet row</h2>
-    <p class="small">Risk index = segment fail rate (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
+    <p class="small">Risk index = segment fail rate, adjusted for small samples (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
     <div class="scroll"><table id="tbl"></table></div>
     <p class="small" id="alloc"></p>
   </section>
@@ -155,13 +155,13 @@ function renderTable(out, sheetRows, S) {
   const byId = Object.fromEntries(sheetRows.map(r => [r.outlet_id, r]));
   const th = S.params.tier_thresholds_adj_rate;
   $("#tP75").textContent = th.high_from_P75.toFixed(3); $("#tP50").textContent = th.medium_from_P50.toFixed(3); $("#cap").textContent = out.capacity_hours;
-  const head = ["Outlet", "Segment (big data)", "Seg. fail rate (n)", "3-day high → heat factor", "City history → factor", "Risk index", "Level", "Hours", "311 (7 days, ZIP)", "Notes", "Decision"];
+  const head = ["Outlet", "Segment (big data)", "Segment rate: adjusted (raw, n)", "3-day high → heat factor", "City history → factor", "Risk index", "Level", "Hours", "311 (7 days, ZIP)", "Notes", "Decision"];
   const body = out.rows.map(r => {
     if (r.level === null) return `<tr><td>${esc(r.outlet_id)}</td><td>${esc(r.segment_key)}</td><td colspan="9">${esc(r.decision)}</td></tr>`;
     const o = byId[r.outlet_id];
     const tCls = o.override_temp_c ? "ovr" : "", hCls = o.override_audit_hours ? "ovr" : "";
     return `<tr><td><b>${esc(r.outlet_id)}</b><br><span class="small">${esc(r.outlet_name)}</span></td>
-      <td>${esc(r.segment_key)}</td><td>${pct(r.segment_rate)} (${r.segment_n})</td>
+      <td>${esc(r.segment_key)}</td><td>${pct(r.segment_rate)}<br><span class="small">raw ${S.seg[r.segment_key] ? pct(Number(S.seg[r.segment_key].fail_rate)) : "n/a"}, n ${r.segment_n}</span></td>
       <td class="${tCls}">${r.t3 === null ? "n/a" : r.t3 + " °C"} → ×${r.heat_factor}<br><span class="small">${esc(r.heat_band)}, ${esc(r.t3_source)}</span></td>
       <td>${esc(r.history)} → ×${r.history_factor}</td><td><b>${r.risk.toFixed(3)}</b></td>
       <td><span class="lvl l${r.level}">P${r.level}</span>${r.level !== r.base_level ? `<br><span class="small">was P${r.base_level}</span>` : ""}</td>
