@@ -88,7 +88,7 @@
   Sources: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC DOHMH Restaurant Inspection Results</a> and
   <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data) ·
   <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
-  Explanations by Google Gemini through a server-side proxy (no key in this page). Student project, National College of Ireland, 2026.
+  Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page). Student project, National College of Ireland, 2026.
 </footer>
 
 <script src="policy.js"></script>
@@ -97,7 +97,7 @@
 /* ---- configuration (no secrets here) ---- */
 const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj3ZhVgl1kBmMCdea_uBptcK7MCei9q7TN3ZVuS-ezj_7Cl-DdR8ZDvBstMXOE-wA_n-ffKVqmWNNq/pub?gid=1018761176&single=true&output=csv";
 const WORKER_URL = "";   // set after deploying the Cloudflare Worker, e.g. https://audit-brain.<you>.workers.dev
-const PRICE_IN = 0.30, PRICE_OUT = 2.50;   // USD per 1M tokens, gemini-3.5-flash-lite paid tier, checked 2 Dec 2026
+const PRICE_IN = 0.10, PRICE_OUT = 0.50;   // USD per 1M tokens, gpt-6-luna Standard tier (OpenAI pricing page), checked 3 Dec 2026
 const NYC = { lat: 40.71, lon: -74.01 };
 
 const $ = s => document.querySelector(s);
@@ -217,8 +217,8 @@ async function ask() {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { $("#answer").innerHTML = `<p><b>The AI service did not answer</b> (${esc(j.error || r.status)}). The computed decision below still follows the policy.</p>`; return; }
     $("#answer").innerHTML = md(j.answer);
-    const u = j.usage || {}, tin = u.promptTokenCount || 0, tout = (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0);
-    $("#answerMeta").textContent = `Model ${j.model} · ${tin.toLocaleString()} input + ${tout.toLocaleString()} output tokens · est. cost $${((tin * PRICE_IN + tout * PRICE_OUT) / 1e6).toFixed(5)} at paid-tier prices (checked 2 Dec 2026) · answered ${nowNY()}`;
+    const u = j.usage || {}, tin = u.input_tokens || 0, tout = u.output_tokens || 0;   // output includes billed hidden reasoning tokens
+    $("#answerMeta").textContent = `Model ${j.model} · ${tin.toLocaleString()} input + ${tout.toLocaleString()} output tokens · est. cost $${((tin * PRICE_IN + tout * PRICE_OUT) / 1e6).toFixed(5)} at OpenAI Standard prices (checked 3 Dec 2026) · answered ${nowNY()}`;
   } catch (e) {
     $("#answerCard").hidden = false; $("#answer").innerHTML = `<p><b>Something went wrong:</b> ${esc(e.message)}</p>`;
   } finally { $("#ask").disabled = false; $("#status").textContent = ""; }

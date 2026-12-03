@@ -10,7 +10,7 @@ Live decision-support tool for the NCI 9BDAIB Final Project (DataStory case stud
    - live weather from Open-Meteo
    - live NYC 311 food-poisoning complaints
 2. `policy.js` applies the Decision Policy (`data/decision_policy.md`) to every row, using the stored big-data summary (`data/segment_summary.csv`, `data/policy_parameters.json`). **Code computes.**
-3. The computed result and the policy go to a Cloudflare Worker (`worker/worker.js`). The Worker holds the Gemini API key as an encrypted secret and asks Gemini to explain the result. **The brain explains.**
+3. The computed result and the policy go to a Cloudflare Worker (`worker/worker.js`). The Worker holds the OpenAI API key as an encrypted secret and asks GPT-6 Luna to explain the result. **The brain explains.**
 4. No API key is stored in this repository or in the page.
 
 ## Sources
