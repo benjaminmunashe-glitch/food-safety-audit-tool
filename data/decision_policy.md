@@ -20,8 +20,10 @@ The levels use thresholds taken from the distribution of 168 NYC borough × cuis
 
 | 3-day mean high | ≤10°C | 10–20°C | 20–25°C | 25–28°C | >28°C |
 |---|---|---|---|---|---|
-| Heat factor | 0.928 | 0.984 | 1.003 | 1.026 | 1.092 |
-| Temperature-control violation rate | 35.4% | 37.7% | 38.7% | 40.3% | 44.2% |
+| Heat factor | 0.928 | 0.985 | 1.004 | 1.028 | 1.092 |
+| Temperature-control violation rate | 35.3% | 37.9% | 38.6% | 40.4% | 44.2% |
+
+The 3-day mean high is (oldest day + middle day + today) ÷ 3, rounded to 0.1 °C, then placed in a band. Each band includes its upper edge, so exactly 10.0 °C is in ≤10 °C. The analysis uses exactly the same arithmetic, so a historical day and a live day are banded identically.
 
 On days above 28°C the tool also tells the auditor to check hot-holding, cold-holding and cooling logs first. Separately, the tool reads **NYC 311 food-poisoning complaints** for each outlet's ZIP code over the last 7 days. One or more complaints adds an **"investigate"** flag. That flag does **not** change the level or the allocation, because complaint spikes did not predict inspection failures (40.1% vs 39.8%). That test used rolling 7-day borough counts over 1 Jan 2023 to 30 Nov 2026 (1,430 days, about 204 weeks) from the 311 history downloaded on 2 Dec 2026. The page shows the date of the newest complaint it read. The heat bands come from joining the Open-Meteo historical archive to every inspection date. Within summer months alone, days ≥30°C still had more temperature violations (46.0% vs 41.2%), so this is a temperature effect, not just a month effect.
 

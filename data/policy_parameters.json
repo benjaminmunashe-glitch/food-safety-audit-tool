@@ -21,34 +21,34 @@
   },
   "heat_bands_t3_celsius": {
     "<=10C": {
-      "temp_viol_rate": 0.3535,
-      "temp_factor": 0.91,
+      "temp_viol_rate": 0.3528,
+      "temp_factor": 0.908,
       "fail_factor": 0.928,
-      "n": 10211
+      "n": 10322
     },
     "10-20C": {
-      "temp_viol_rate": 0.3774,
-      "temp_factor": 0.971,
-      "fail_factor": 0.984,
-      "n": 12159
+      "temp_viol_rate": 0.3787,
+      "temp_factor": 0.974,
+      "fail_factor": 0.985,
+      "n": 12328
     },
     "20-25C": {
-      "temp_viol_rate": 0.3867,
-      "temp_factor": 0.995,
-      "fail_factor": 1.003,
-      "n": 8921
+      "temp_viol_rate": 0.386,
+      "temp_factor": 0.993,
+      "fail_factor": 1.004,
+      "n": 8739
     },
     "25-28C": {
-      "temp_viol_rate": 0.4026,
-      "temp_factor": 1.036,
-      "fail_factor": 1.026,
-      "n": 6180
+      "temp_viol_rate": 0.4035,
+      "temp_factor": 1.038,
+      "fail_factor": 1.028,
+      "n": 6143
     },
     ">28C": {
-      "temp_viol_rate": 0.4419,
+      "temp_viol_rate": 0.442,
       "temp_factor": 1.137,
       "fail_factor": 1.092,
-      "n": 8023
+      "n": 7962
     }
   },
   "heat_band_edges_t3": [
