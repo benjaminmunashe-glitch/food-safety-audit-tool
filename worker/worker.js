@@ -4,7 +4,8 @@
    Settings (Cloudflare dashboard → Worker → Settings → Variables and Secrets):
      OPENAI_API_KEY    (type: Secret)   your OpenAI platform key
      MODEL             (type: Text, optional) default gpt-6-luna
-     REASONING_EFFORT  (type: Text, optional) e.g. low; left out = the model's default
+     REASONING_EFFORT  (type: Text, optional) low recommended (faster answers); left out = the model's default
+   The page sends stream:true and shows the answer as it is written; without it the Worker returns one JSON answer (used by tests/ai_questions.mjs).
 */
 const ALLOWED_ORIGINS = [
   "https://benjaminmunashe-glitch.github.io",
@@ -59,13 +60,53 @@ export default {
     };
     if (env.REASONING_EFFORT) payload.reasoning_effort = env.REASONING_EFFORT;
 
+    const callOpenAI = p => fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + env.OPENAI_API_KEY },
+      body: JSON.stringify(p)
+    });
+
+    // Streaming mode (the page asks for it): forward the answer as it is written, one JSON object per line.
+    if (body.stream === true) {
+      payload.stream = true; payload.stream_options = { include_usage: true };
+      let s;
+      try {
+        s = await callOpenAI(payload);
+        if (s.status === 400 && payload.reasoning_effort) { delete payload.reasoning_effort; s = await callOpenAI(payload); }  // effort value not accepted: retry with the default
+      } catch (e) { return json({ error: "AI service unreachable" }, 502, h); }
+      if (!s.ok) { const e = await s.json().catch(() => ({})); return json({ error: "AI service error", status: s.status, detail: e?.error?.message?.slice(0, 300) }, 502, h); }
+      const enc = new TextEncoder(), dec = new TextDecoder();
+      let buf = "", usage = null, mdl = model, finish = null;
+      const line = o => enc.encode(JSON.stringify(o) + "\n");
+      const relay = new TransformStream({
+        transform(chunk, ctl) {
+          buf += dec.decode(chunk, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const l = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!l.startsWith("data:")) continue;
+            const d = l.slice(5).trim(); if (d === "[DONE]") continue;
+            let e; try { e = JSON.parse(d); } catch { continue; }
+            if (e.model) mdl = e.model;
+            if (e.usage) usage = e.usage;
+            const c = e.choices?.[0];
+            if (c?.finish_reason) finish = c.finish_reason;
+            if (c?.delta?.content) ctl.enqueue(line({ delta: c.delta.content }));
+          }
+        },
+        flush(ctl) {
+          const u = usage || {};
+          ctl.enqueue(line({ done: true, model: mdl, finish_reason: finish,
+            usage: { input_tokens: u.prompt_tokens || 0, output_tokens: u.completion_tokens || 0, reasoning_tokens: u.completion_tokens_details?.reasoning_tokens || 0 } }));
+        }
+      });
+      return new Response(s.body.pipeThrough(relay), { status: 200, headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store", ...h } });
+    }
+
     let r, j;
     try {
-      r = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + env.OPENAI_API_KEY },
-        body: JSON.stringify(payload)
-      });
+      r = await callOpenAI(payload);
+      if (r.status === 400 && payload.reasoning_effort) { delete payload.reasoning_effort; r = await callOpenAI(payload); }
       j = await r.json();
     } catch (e) { return json({ error: "AI service unreachable" }, 502, h); }
     if (!r.ok) return json({ error: "AI service error", status: r.status, detail: j?.error?.message?.slice(0, 300) }, 502, h);

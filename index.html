@@ -35,10 +35,10 @@
 
   /* hero banner */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#D8EEFF 0%,#EEF7FF 62%,#FFF4E2 100%);border-bottom:1px solid var(--line)}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;min-height:460px;padding-top:40px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.25fr);gap:24px;align-items:end;min-height:460px;padding-top:40px}
   .hero .copy{align-self:center;padding-bottom:56px}
-  .hero .art{align-self:end;margin-right:-20px}
-  .hero img.banner{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 95%,transparent 100%)}
+  .hero .art{align-self:center;padding-bottom:40px}
+  .hero img.banner{display:block;width:100%;height:auto}
   .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d);background:var(--green-50);border-radius:999px;padding:5px 12px;margin-bottom:16px}
   .hero h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
   .hero h1 em{font-style:normal;color:var(--coral)}
@@ -144,7 +144,6 @@
   @media (max-width:640px){
     .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:18px}
     .hero .art{order:-1;margin:0 -20px}
-    .hero img.banner{-webkit-mask-image:none;mask-image:none}
     .hero .copy{padding-bottom:44px}
     .stats{margin-top:16px}
     .stats,.steps{grid-template-columns:1fr}
@@ -175,7 +174,7 @@
         <a class="btn ghost" href="#how">How it decides</a>
       </div>
     </div>
-    <div class="art"><img class="banner" src="assets/banner.svg" alt="Illustration: a New York skyline behind five fast-food storefronts (pizza, chicken, donuts, burgers, tacos), each with an audit priority pin; a hot sun and thermometer; an audit clipboard."></div>
+    <div class="art"><img class="banner" src="assets/banner.svg" alt="From big data to this week’s audits: a map of New York drawn from restaurant inspection results (red failed, green passed) feeds the risk index (segment rate × last city score × live heat), which ranks this week’s audits: four P1 outlets use 16 of 16 hours."></div>
   </div>
 </section>
 
@@ -258,7 +257,7 @@
   Sources: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC DOHMH Restaurant Inspection Results</a> and
   <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data) ·
   <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
-  Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page). Banner illustration drawn for this project. Student project, National College of Ireland, 2026.
+  Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page). Banner map: one dot per restaurant, its latest Cycle Initial inspection 2023–2026 (random 9,000 of 21,668 with coordinates). Student project, National College of Ireland, 2026.
   </div>
 </footer>
 
@@ -420,13 +419,33 @@ async function ask() {
     };
     $("#answerCard").hidden = false; $("#answerMeta").textContent = "";
     if (!WORKER_URL) { $("#answer").innerHTML = "<p>The AI explanation service is not configured yet. The computed decision below is complete and follows the policy.</p>"; return; }
-    $("#status").textContent = " Asking the AI to explain the computed result…"; $("#answer").innerHTML = "<p class='small'>Thinking…</p>";
-    const r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, context, asked_at: nowNY() }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { $("#answer").innerHTML = `<p><b>The AI service did not answer</b> (${esc(j.error || r.status)}). The computed decision below still follows the policy.</p>`; return; }
-    $("#answer").innerHTML = md(j.answer);
-    const u = j.usage || {}, tin = u.input_tokens || 0, tout = u.output_tokens || 0;   // output includes billed hidden reasoning tokens
-    $("#answerMeta").textContent = `Model ${j.model} · ${tin.toLocaleString()} input + ${tout.toLocaleString()} output tokens · est. cost $${((tin * PRICE_IN + tout * PRICE_OUT) / 1e6).toFixed(5)} at OpenAI Standard prices (checked 3 Dec 2026) · answered ${nowNY()}`;
+    $("#status").textContent = " Asking the AI to explain the computed result…";
+    const t0 = Date.now(), tick = setInterval(() => { $("#answer").innerHTML = `<p class='small'>The AI is checking the numbers… ${Math.round((Date.now() - t0) / 1000)} s (the decision above is already complete)</p>`; }, 500);
+    let r;
+    try { r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, context, asked_at: nowNY(), stream: true }) }); }
+    catch (e) { clearInterval(tick); throw e; }
+    let text = "", fin = {};
+    if (r.ok && (r.headers.get("Content-Type") || "").includes("ndjson")) {   // streamed: show the answer as it is written
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "", painted = 0;
+      for (;;) {
+        const { value, done } = await rd.read(); if (done) break;
+        buf += dec.decode(value, { stream: true }); let i;
+        while ((i = buf.indexOf("\n")) >= 0) {
+          const l = buf.slice(0, i); buf = buf.slice(i + 1); if (!l.trim()) continue;
+          let o; try { o = JSON.parse(l); } catch { continue; }
+          if (o.delta) text += o.delta; if (o.done) fin = o;
+        }
+        if (text && Date.now() - painted > 80) { clearInterval(tick); $("#answer").innerHTML = md(text); painted = Date.now(); $("#status").textContent = " Writing the answer…"; }
+      }
+      clearInterval(tick);
+      $("#answer").innerHTML = md(text || (fin.finish_reason === "length" ? "(answer cut off: output limit reached)" : "(no answer returned)"));
+    } else {   // older Worker without streaming: whole answer at once
+      const j = await r.json().catch(() => ({})); clearInterval(tick);
+      if (!r.ok) { $("#answer").innerHTML = `<p><b>The AI service did not answer</b> (${esc(j.error || r.status)}). The computed decision below still follows the policy.</p>`; return; }
+      $("#answer").innerHTML = md(j.answer); fin = j;
+    }
+    const u = fin.usage || {}, tin = u.input_tokens || 0, tout = u.output_tokens || 0;   // output includes billed hidden reasoning tokens
+    $("#answerMeta").textContent = `Model ${fin.model} · ${tin.toLocaleString()} input + ${tout.toLocaleString()} output tokens · est. cost $${((tin * PRICE_IN + tout * PRICE_OUT) / 1e6).toFixed(5)} at OpenAI Standard prices (checked 3 Dec 2026) · ${((Date.now() - t0) / 1000).toFixed(1)} s · answered ${nowNY()}`;
   } catch (e) {
     $("#answerCard").hidden = false; $("#answer").innerHTML = `<p><b>Something went wrong:</b> ${esc(e.message)}</p>`;
   } finally { $("#ask").disabled = false; document.body.classList.remove("busy"); $("#status").textContent = ""; }
