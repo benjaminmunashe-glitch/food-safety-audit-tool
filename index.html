@@ -415,6 +415,7 @@ async function ask() {
         rows: out.rows.map(r => ({ ...r, risk: r.risk === undefined ? null : Number(r.risk.toFixed(4)) })) },
       ...(normal ? { normal_operation_for_comparison: { note: "Same Sheet and live data with the rehearsal columns ignored; computed by the page for comparison only", ...slim(normal) } } : {}),
       big_data_summary: { source: "NYC DOHMH Restaurant Inspection Results, frozen download 2026-12-02, Cycle Initial inspections 2023-01-01 to 2026-11-30",
+        field_guide: "segments has one row per borough|cuisine segment (segment_key). 'Our segments' means the segment_key values used in the Sheet. fail_rate = fails / n: share of Cycle Initial inspections scoring 14 or more, 2023-01-01 to 2026-11-30, with 95% Wilson interval ci_low to ci_high. fail_rate_last12m and n_last12m = the same measure for 2025-12-01 to 2026-11-30 only: compare them with fail_rate to say whether a segment is rising, and treat a gap inside the interval or a small n_last12m as not a clear change. adj_rate = fail_rate shrunk toward the cuisine rate for small samples; it is the segment rate used in the risk index. small_sample = true when n is below 30.",
         parameters: S.params, segments: S.segRows, insight_register: S.insights }
     };
     $("#answerCard").hidden = false; $("#answerMeta").textContent = "";
