@@ -23,7 +23,7 @@ The levels use thresholds taken from the distribution of 168 NYC borough × cuis
 | Heat factor | 0.928 | 0.984 | 1.003 | 1.026 | 1.092 |
 | Temperature-control violation rate | 35.4% | 37.7% | 38.7% | 40.3% | 44.2% |
 
-On days above 28°C the tool also tells the auditor to check hot-holding, cold-holding and cooling logs first. Separately, the tool reads **NYC 311 food-poisoning complaints** for each outlet's ZIP code over the last 7 days. One or more complaints adds an **"investigate"** flag. That flag does **not** change the level or the allocation, because complaint spikes did not predict inspection failures (40.1% vs 39.8%).
+On days above 28°C the tool also tells the auditor to check hot-holding, cold-holding and cooling logs first. Separately, the tool reads **NYC 311 food-poisoning complaints** for each outlet's ZIP code over the last 7 days. One or more complaints adds an **"investigate"** flag. That flag does **not** change the level or the allocation, because complaint spikes did not predict inspection failures (40.1% vs 39.8%). That test used rolling 7-day borough counts over 1 Jan 2023 to 30 Nov 2026 (1,430 days, about 204 weeks) from the 311 history downloaded on 2 Dec 2026. The page shows the date of the newest complaint it read. The heat bands come from joining the Open-Meteo historical archive to every inspection date. Within summer months alone, days ≥30°C still had more temperature violations (46.0% vs 41.2%), so this is a temperature effect, not just a month effect.
 
 **4. Rehearsal columns and notes.**
 - `override_temp_c`, if filled, replaces the live 3-day mean high **for that row only**.
@@ -34,7 +34,7 @@ On days above 28°C the tool also tells the auditor to check hot-holding, cold-h
   - **`ESCALATE:`** raises the outlet one level (P3→P2, P2→P1).
   - Any other note is shown to the decision-maker but does not change the result.
 
-**5. The limited resource.** One auditor, **16 audit hours a week**. Each outlet needs `audit_hours`.
+**5. The limited resource.** One auditor, **16 audit hours a week**. Each outlet needs `audit_hours`. Capacity is fixed: hot weather changes the *ranking*, never the number of hours.
 - Outlets are allocated in this order: P1 first, then P2, highest risk index first. **Tie-break:** most days since the last internal audit, then `outlet_id` alphabetically.
 - An outlet is scheduled only if its hours fit in what remains. P3 outlets are never scheduled ahead of a P1 or P2.
 - **A P1 outlet that does not fit is escalated** to the Head of Operations (rule 1). A P2 that does not fit is deferred to next week.
