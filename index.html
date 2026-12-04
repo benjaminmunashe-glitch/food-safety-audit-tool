@@ -681,7 +681,7 @@ async function ask() {
       today_new_york: today, policy_text: S.policy,
       sheet: { rows: sheet.v.rows, read_at: sheet.v.fetched_at, note: "values are fictional" },
       live: { weather: wx.ok ? wx.v : { unavailable: true, rule: "heat factor 1.0" }, nyc311: c311.ok ? { total: c311.v.total, since: c311.v.since, newest_complaint: c311.v.newest, by_outlet_zip: Object.fromEntries(out.rows.map(r => [r.outlet_id, r.complaints_311_7d])), read_at: c311.v.fetched_at, source: c311.v.source } : { unavailable: true } },
-      computed_decision: { capacity_hours: out.capacity_hours, hours_used: out.hours_used, rehearsal: out.rehearsal,
+      computed_decision: { capacity_hours: out.capacity_hours, capacity_source: "Decision Policy rule 5 (one auditor, fixed 16 h a week); the Sheet gives only each outlet's audit_hours", hours_used: out.hours_used, rehearsal: out.rehearsal,
         rows: out.rows.map(r => ({ ...r, risk: r.risk === undefined ? null : Number(r.risk.toFixed(4)) })) },
       ...(normal ? { normal_operation_for_comparison: { note: "Same Sheet and live data with the rehearsal columns ignored; computed by the page for comparison only", ...slim(normal) } } : {}),
       big_data_summary: { source: "NYC DOHMH Restaurant Inspection Results, frozen download 2026-12-02, Cycle Initial inspections 2023-01-01 to 2026-11-30",
