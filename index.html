@@ -10,145 +10,248 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root{
-    --ink:#16263A;--body:#3C4A5E;--muted:#5E6B7D;--line:#E6E9EF;--bg:#FFFBF4;--card:#FFFFFF;
-    --green:#0E7C55;--green-d:#0A6345;--green-50:#E8F6EF;--coral:#E0533D;--sun:#FFB238;--sky:#EAF5FF;--blue:#1F66C1;
-    --p1:#C8321F;--p2:#B54708;--p3:#4F5B6D;--ok:#0E7C55;--shadow:0 1px 2px rgba(22,38,58,.06),0 8px 24px rgba(22,38,58,.06);
+    --ink:#132238;--body:#3B4A5F;--muted:#5D6B7E;--line:#E4E8EE;--bg:#FAFAF7;--card:#FFFFFF;
+    --green:#0E7C55;--green-d:#0A6345;--green-50:#E6F6EE;--mint:#18A86B;
+    --coral:#E0533D;--coral-50:#FDECE8;--sun:#F59E0B;--sun-50:#FFF4DB;--blue:#1F66C1;--blue-50:#E7F0FC;
+    --navy:#0F1D33;--navy2:#172A47;
+    --p1:#C8321F;--p2:#B54708;--p3:#55637A;
+    --r:20px;--shadow:0 1px 2px rgba(19,34,56,.05),0 10px 30px rgba(19,34,56,.07);--shadow-lg:0 20px 50px rgba(19,34,56,.12);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg)}
-  h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);margin:0}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);margin:0;letter-spacing:-.01em}
   a{color:var(--blue)}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-
-  /* top bar */
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-  .topbar .wrap{display:flex;align-items:center;gap:18px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:17px}
-  .brand .logo{width:32px;height:32px;border-radius:9px;background:var(--green);display:grid;place-items:center}
-  .topbar nav{display:flex;gap:4px;margin-left:auto}
-  .topbar nav a{color:var(--body);text-decoration:none;font-size:14px;font-weight:500;padding:7px 11px;border-radius:8px}
-  .topbar nav a:hover{background:#F2EDE3;color:var(--ink)}
-  .live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green-d);background:var(--green-50);border-radius:999px;padding:5px 11px}
-  .live i{width:8px;height:8px;border-radius:50%;background:#18A86B;box-shadow:0 0 0 0 rgba(24,168,107,.5);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,168,107,.45)}70%{box-shadow:0 0 0 8px rgba(24,168,107,0)}100%{box-shadow:0 0 0 0 rgba(24,168,107,0)}}
-
-  /* hero banner */
-  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#D8EEFF 0%,#EEF7FF 62%,#FFF4E2 100%);border-bottom:1px solid var(--line)}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.25fr);gap:24px;align-items:end;min-height:460px;padding-top:40px}
-  .hero .copy{align-self:center;padding-bottom:56px}
-  .hero .art{align-self:center;padding-bottom:40px}
-  .hero img.banner{display:block;width:100%;height:auto}
-  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d);background:var(--green-50);border-radius:999px;padding:5px 12px;margin-bottom:16px}
-  .hero h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
-  .hero h1 em{font-style:normal;color:var(--coral)}
-  .hero p.lead{font-size:18px;color:var(--body);margin:0 0 24px}
-  .cta{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{font:600 15px/1 Inter,sans-serif;border-radius:10px;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent}
-  .btn.primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(14,124,85,.25)}
-  .btn.primary:hover{background:var(--green-d)}
-  .btn.ghost{background:#fff;color:var(--ink);border-color:#D9DEE6}
-  .btn.ghost:hover{border-color:var(--ink)}
-
-  /* stats + steps */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-28px 0 0;position:relative;z-index:2}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
-  .stat .n{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:32px;font-weight:800;color:var(--ink);line-height:1.1}
-  .stat .n.c{color:var(--coral)} .stat .n.g{color:var(--green)} .stat .n.b{color:var(--blue)}
-  .stat p{margin:6px 0 0;font-size:14px;color:var(--body)}
-  .stat small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
-  .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:44px 0 14px}
-  .section-h h2{font-size:24px}
-  .section-h p{margin:0;color:var(--muted);font-size:14px}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
-  .step .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
-  .step h3{font-size:16px;margin-bottom:4px}
-  .step p{margin:0;font-size:14px}
-  .step .tag{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--muted)}
-  .ic.g{background:var(--green-50)} .ic.s{background:#FFF3DC} .ic.b{background:#E7F0FC} .ic.c{background:#FDECE8}
-
-  main{padding:0 0 60px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:var(--shadow)}
-  .card > h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-  .card > h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--green)}
-
-  /* ask */
-  .askcard{border:2px solid #CDEBDD;background:linear-gradient(180deg,#FFFFFF 0%,#F7FCF9 100%)}
-  .warn{display:flex;gap:10px;align-items:flex-start;background:#FFF6E6;border:1px solid #F7D9A6;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#5A3D0C}
-  textarea{width:100%;min-height:72px;padding:12px 14px;border:1.5px solid #D3D9E1;border-radius:12px;font:inherit;resize:vertical;background:#fff;color:var(--ink)}
-  textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(14,124,85,.12)}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 22px}
   button{font:inherit;cursor:pointer}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
-  .chips button{border:1.5px solid #D9DEE6;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--ink);transition:all .15s}
-  .chips button:hover{border-color:var(--green);color:var(--green-d);background:var(--green-50)}
-  .askrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .ask{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(14,124,85,.25)}
-  .ask:hover{background:var(--green-d)}
+  .small{font-size:13px;color:var(--muted)}
+  code{background:#F1F3F6;padding:1px 5px;border-radius:5px;font-size:.92em}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(250,250,247,.82);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid rgba(228,232,238,.8)}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:17px}
+  .brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#12A06D,#0A6345);display:grid;place-items:center;box-shadow:0 6px 14px rgba(14,124,85,.3)}
+  .topbar nav{display:flex;gap:2px;margin-left:auto}
+  .topbar nav a{color:var(--body);text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:9px}
+  .topbar nav a:hover{background:#EFEDE6;color:var(--ink)}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green-d);background:var(--green-50);border:1px solid #C9EBDA;border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,168,107,.5)}70%{box-shadow:0 0 0 9px rgba(24,168,107,0)}100%{box-shadow:0 0 0 0 rgba(24,168,107,0)}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:radial-gradient(60% 70% at 8% 10%,#DDF5E9 0,rgba(221,245,233,0) 60%),radial-gradient(50% 60% at 95% 0%,#DCEBFF 0,rgba(220,235,255,0) 60%),radial-gradient(50% 60% at 75% 100%,#FFE7D1 0,rgba(255,231,209,0) 60%),#FBFCFD}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(19,34,56,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:28px;align-items:center;min-height:540px;padding-top:36px;padding-bottom:76px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green-d);background:#fff;border:1px solid #CFEBDD;border-radius:999px;padding:6px 13px;margin-bottom:18px;box-shadow:0 2px 8px rgba(14,124,85,.08)}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+  .hero h1{font-size:52px;line-height:1.04;letter-spacing:-.03em;margin-bottom:18px}
+  .hero h1 .grad{background:linear-gradient(90deg,#E0533D,#F08A24);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:18px;margin:0 0 26px;max-width:540px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{font:700 15px/1 Inter,sans-serif;border-radius:12px;padding:15px 22px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn.primary{background:linear-gradient(135deg,#12A06D,#0A6345);color:#fff;box-shadow:0 10px 24px rgba(14,124,85,.3)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(14,124,85,.36)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:#D7DDE5}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .trust span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--body);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .trust span b{color:var(--ink)}
+  .hero .art{position:relative}
+  .hero img.banner{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(19,34,56,.08))}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-48px 0 0;position:relative;z-index:2}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s}
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .stat .ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center}
+  .stat .n{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:30px;font-weight:800;color:var(--ink);line-height:1.05;letter-spacing:-.02em}
+  .stat p{margin:5px 0 0;font-size:14px;line-height:1.4}
+  .stat small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+
+  /* ---------- section heads ---------- */
+  .sec{padding:72px 0 0}
+  .kicker{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-h h2{font-size:34px;letter-spacing:-.02em;margin-top:6px}
+  .sec-h p{margin:6px 0 0;color:var(--muted);max-width:560px}
+
+  /* ---------- dark "how it decides" band ---------- */
+  .band{margin-top:72px;background:radial-gradient(60% 80% at 100% 0%,rgba(24,168,107,.18),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(224,83,61,.16),transparent 60%),var(--navy);color:#C7D3E6;padding:72px 0}
+  .band h2{color:#fff;font-size:40px;letter-spacing:-.03em;line-height:1.1;max-width:760px}
+  .band h2 em{font-style:normal;color:#7BE0B0}
+  .band .kicker{color:#7BE0B0}
+  .band p.sub{margin:14px 0 36px;max-width:640px;font-size:17px}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+  .fstep{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px;backdrop-filter:blur(4px)}
+  .fstep:not(:last-child)::after{content:"";position:absolute;right:-17px;top:42px;width:16px;height:2px;background:linear-gradient(90deg,rgba(123,224,176,.7),rgba(123,224,176,0))}
+  .fstep .num{position:absolute;top:18px;right:20px;font:800 13px "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.35)}
+  .fstep .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+  .fstep h3{color:#fff;font-size:17px;margin-bottom:6px}
+  .fstep p{margin:0;font-size:14px;line-height:1.5}
+  .fstep .who{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+  .who.code{background:rgba(31,102,193,.25);color:#A9CBF5} .who.ai{background:rgba(224,83,61,.22);color:#F7B2A6} .who.data{background:rgba(24,168,107,.2);color:#8BE3BA}
+
+  /* ---------- live dashboard ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .card-h h3{font-size:17px;display:flex;align-items:center;gap:9px}
+  .card-h .tag{font-size:12px;font-weight:600;color:var(--muted)}
+  .dash{display:grid;grid-template-columns:1fr 1.08fr;gap:18px}
+  .dash-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:18px}
+  .updated{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .refresh{display:inline-flex;align-items:center;gap:7px;border:1px solid #D7DDE5;background:#fff;color:var(--ink);font-weight:600;font-size:14px;border-radius:10px;padding:9px 14px}
+  .refresh:hover{border-color:var(--ink)}
+  .refresh.spin svg{animation:spin .8s linear infinite}
+  .rehearsal{background:#FEF0C7;border:2px solid #DC6803;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:700;color:#7A2E0E}
+  .skeleton{background:linear-gradient(90deg,#F1F3F6 0,#E7EBF0 40%,#F1F3F6 80%);background-size:300% 100%;animation:sk 1.3s infinite linear;border-radius:12px}
+  @keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
+
+  /* map */
+  .mapwrap{position:relative;aspect-ratio:1/1;max-height:560px;margin:0 auto;background:radial-gradient(70% 70% at 50% 45%,#F3F8FD 0,#fff 75%);border-radius:16px}
+  .mapwrap img,.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+  #pins .pin{cursor:default}
+  #pins .ring{transform-box:fill-box;transform-origin:center;animation:ring 2.2s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.6);opacity:.65}100%{transform:scale(2.4);opacity:0}}
+  #pins text{font-family:Inter,Arial,sans-serif}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:var(--body)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+  /* ranking chart */
+  .scale{display:grid;grid-template-columns:28px 150px 1fr 118px;gap:10px;font-size:12px;color:var(--muted);margin:0 0 6px}
+  .scale .axis{position:relative;height:18px}
+  .scale .axis span{position:absolute;transform:translateX(-50%);font-weight:700;white-space:nowrap}
+  .rank{display:flex;flex-direction:column;gap:8px}
+  .rrow{display:grid;grid-template-columns:28px 150px 1fr 118px;gap:10px;align-items:center;padding:8px 8px;border-radius:12px;transition:background .2s}
+  .rrow:hover{background:#F7F8FA}
+  .rrow.go{background:linear-gradient(90deg,rgba(230,246,238,.9),rgba(230,246,238,0))}
+  .rrow .no{font:800 14px "Plus Jakarta Sans",sans-serif;color:var(--muted);text-align:center}
+  .rrow .who b{display:block;color:var(--ink);font-size:14px}
+  .rrow .who .nm{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rrow .who .lvl{margin-left:4px;vertical-align:1px}
+  .track{position:relative;height:14px;border-radius:99px;background:#EEF1F5}
+  .track .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .track .fill.hold{background:repeating-linear-gradient(135deg,#B9C2CF 0 6px,#D6DCE4 6px 12px)!important}
+  .track .th{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed}
+  .track .val{position:absolute;top:-1px;font-size:11.5px;font-weight:700;color:var(--ink);padding-left:6px;white-space:nowrap;transition:left 1s cubic-bezier(.2,.8,.2,1)}
+  .pill{justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .pill.go{background:var(--green);color:#fff} .pill.next{background:var(--sun-50);color:#8A4B05} .pill.rout{background:#EEF1F5;color:#46546A} .pill.hold{background:#E6E9EE;color:#46546A} .pill.bad{background:var(--coral-50);color:#A3271A}
+  .lvl{font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;white-space:nowrap;font-size:11.5px} .l1{background:var(--p1)} .l2{background:var(--p2)} .l3{background:var(--p3)}
+
+  /* weather */
+  .days{display:flex;gap:10px;align-items:flex-end;height:120px;margin:6px 0 14px}
+  .day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+  .day .bar{width:100%;max-width:56px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#FDBA4D,#F59E0B);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+  .day .t{font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+  .day .d{font-size:12px;color:var(--muted)}
+  .bigt{display:flex;align-items:baseline;gap:8px}
+  .bigt b{font:800 34px "Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.02em}
+  .gauge{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
+  .gauge div{border-radius:8px;padding:7px 4px;text-align:center;font-size:11.5px;font-weight:700;color:#6B778A;background:#F1F3F6;line-height:1.25}
+  .gauge div small{display:block;font-weight:600;font-size:11px}
+  .gauge div.on{background:linear-gradient(135deg,#FDBA4D,#F59E0B);color:#3D2300;box-shadow:0 6px 14px rgba(245,158,11,.3)}
+
+  /* hours ring */
+  .ringbox{display:flex;align-items:center;gap:18px}
+  .ringbox svg{flex:none}
+  .ringlist{display:flex;flex-direction:column;gap:7px;font-size:13.5px;min-width:0}
+  .ringlist div{display:flex;align-items:center;gap:8px}
+  .ringlist i{width:10px;height:10px;border-radius:3px;flex:none}
+
+  /* signals */
+  .sig{display:flex;flex-direction:column;gap:12px}
+  .sig .row{display:flex;align-items:center;gap:12px}
+  .sig .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .sig b.v{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+  .flags{display:flex;flex-wrap:wrap;gap:6px}
+  .flags span{font-size:12px;font-weight:700;background:var(--coral-50);color:#A3271A;border-radius:999px;padding:4px 9px}
+
+  /* ---------- ask console ---------- */
+  .console{background:linear-gradient(180deg,#FFFFFF,#F8FBF9);border:1px solid #D5EBDF;border-radius:24px;padding:26px;box-shadow:var(--shadow-lg)}
+  .warn{display:flex;gap:10px;align-items:flex-start;background:#FFF7E8;border:1px solid #F6DDB0;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px;color:#5A3D0C}
+  .inputbox{position:relative}
+  textarea{width:100%;min-height:96px;padding:16px 150px 16px 18px;border:1.5px solid #D3D9E1;border-radius:16px;font:inherit;font-size:16px;resize:vertical;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 5px rgba(14,124,85,.12)}
+  .ask{position:absolute;right:12px;bottom:14px;background:linear-gradient(135deg,#12A06D,#0A6345);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:15px;box-shadow:0 8px 18px rgba(14,124,85,.3)}
   .ask:disabled{opacity:.7;cursor:wait}
+  .try{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.08em}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .chips button{text-align:left;border:1.5px solid #E1E6EC;background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--ink);transition:all .15s;position:relative;padding-left:34px}
+  .chips button::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--green)}
+  .chips button:nth-child(2)::before{background:var(--blue)} .chips button:nth-child(3)::before{background:var(--sun)} .chips button:nth-child(4)::before{background:#7C5CD6} .chips button:nth-child(5)::before{background:var(--coral)} .chips button:nth-child(6)::before{background:#8A96A8}
+  .chips button:hover{border-color:var(--green);background:#F4FBF7;transform:translateY(-1px)}
+  #status{display:block;min-height:22px;margin-top:12px}
   .busy #status::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2.5px solid #BFE3D2;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* this week at a glance */
-  .glance{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
-  .meter{background:var(--green-50);border-radius:14px;padding:16px}
-  .meter .big{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:36px;font-weight:800;color:var(--green-d);line-height:1}
-  .bar{height:10px;border-radius:99px;background:#CFE9DC;margin:10px 0 8px;overflow:hidden}
-  .bar span{display:block;height:100%;background:var(--green);border-radius:99px}
-  .meter p{margin:6px 0 0;font-size:13px;color:var(--body)}
-  .outlets{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
-  .ocard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;border-left:5px solid var(--p3)}
-  .ocard.s1{border-left-color:var(--p1)} .ocard.s2{border-left-color:var(--p2)}
-  .ocard.go{background:#FBFEFC}
-  .ocard .id{font-weight:700;color:var(--ink);font-size:15px}
-  .ocard .nm{font-size:13px;color:var(--muted);margin-bottom:8px}
-  .ocard .d{font-size:13px;font-weight:600;margin-top:6px}
-  .ocard.go .d{color:var(--ok)}
-  .sublabel{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px}
-
-  .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-  .src{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;background:#fff;border-top:4px solid var(--green)}
-  .src:nth-child(2){border-top-color:var(--sun)} .src:nth-child(3){border-top-color:var(--coral)} .src:nth-child(4){border-top-color:var(--blue)}
-  .src b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink)}
-  .src .v{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;font-weight:800;color:var(--ink);margin-bottom:4px}
-  .src.bad{border-color:#F5B5AC;border-top-color:var(--coral);background:#FEF3F2}
-  .answer{white-space:normal;font-size:15px} .answer p{margin:0 0 10px} .answer ul{margin:0 0 10px;padding-left:22px}
+  /* answer bubble */
+  #answerCard{margin-top:18px}
+  .bubble{display:flex;gap:14px}
+  .avatar{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#E0533D,#F08A24);display:grid;place-items:center;color:#fff;font:800 13px "Plus Jakarta Sans",sans-serif;box-shadow:0 6px 14px rgba(224,83,61,.3)}
+  .bubble .body{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:18px 20px;box-shadow:var(--shadow)}
+  .answer{font-size:15.5px} .answer p{margin:0 0 10px} .answer ul{margin:0 0 10px;padding-left:22px} .answer li{margin:3px 0}
   table.ans{border-collapse:separate;border-spacing:0;margin:8px 0 14px;font-size:14px;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
   table.ans th,table.ans td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-  table.ans th{background:#F4F7F5;color:var(--ink)} table.ans tr:last-child td{border-bottom:0}
-  .meta{color:var(--muted);font-size:12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-  .rehearsal{background:#FEF0C7;border:2px solid #DC6803;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;color:#7A2E0E}
-  table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-  #tbl th{background:#F6F4EF;font-weight:600;color:var(--ink);position:sticky;top:0}
-  #tbl tbody tr:hover{background:#FBFAF6}
-  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-  .lvl{font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;white-space:nowrap;font-size:12px} .l1{background:var(--p1)} .l2{background:var(--p2)} .l3{background:var(--p3)}
-  .dec{font-weight:600} .sched{color:var(--ok)} .flag{color:var(--p1);font-weight:600} .ovr{background:#FEF0C7}
-  .small{font-size:13px;color:var(--muted)}
-  details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
-  details + details{margin-top:10px}
-  details summary{cursor:pointer;font-weight:600;color:var(--ink)}
-  code{background:#F2F4F7;padding:1px 5px;border-radius:5px;font-size:.92em}
-  footer{border-top:1px solid var(--line);background:#FFF6E8;font-size:13px;color:var(--muted)}
-  footer .wrap{padding:24px 20px 34px}
+  table.ans th{background:#F3F7F5;color:var(--ink)} table.ans tr:last-child td{border-bottom:0}
+  .meta{color:var(--muted);font-size:12px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 
-  @media (max-width:900px){
-    .stats,.steps{grid-template-columns:repeat(2,1fr)}
-    .glance{grid-template-columns:1fr}
-    .hero h1{font-size:36px}
-    .hero .wrap{grid-template-columns:1fr}
-    .hero .art{order:-1;margin:0 -20px}
-    .hero .copy{padding-bottom:48px}
+  /* evidence + working */
+  .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .src{border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13px;background:#fff;position:relative;overflow:hidden}
+  .src::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--green)}
+  .src:nth-child(2)::before{background:var(--sun)} .src:nth-child(3)::before{background:var(--coral)} .src:nth-child(4)::before{background:var(--blue)}
+  .src b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink)}
+  .src .v{font:800 24px "Plus Jakarta Sans",sans-serif;color:var(--ink);margin-bottom:4px}
+  .src.bad{background:#FEF3F2}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  #tbl th{background:#F6F5F0;font-weight:600;color:var(--ink);position:sticky;top:0}
+  #tbl tbody tr:hover{background:#FBFAF6}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  #tbl{min-width:1280px}
+  .route{margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#F1FAF5,#F7FAFD);border:1px solid #DCEFE5;font-size:14px}
+  .route b{color:var(--ink)}
+  .route ol{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+  .dec{font-weight:600} .sched{color:var(--green)} .flag{color:var(--p1);font-weight:600} .ovr{background:#FEF0C7}
+  details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+  details + details{margin-top:10px}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+
+  /* footer */
+  footer{margin-top:80px;background:var(--navy);color:#AFC0D8;font-size:13.5px}
+  footer .wrap{padding:44px 22px 40px;display:grid;grid-template-columns:1.2fr 2fr;gap:30px}
+  footer a{color:#DCE7F7}
+  footer .brand{color:#fff}
+  footer p{margin:10px 0 0}
+
+  /* motion */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:1000px){
+    .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:24px}
+    .hero .art{order:-1}
+    .stats{grid-template-columns:repeat(2,1fr);margin-top:-30px}
+    .flow{grid-template-columns:repeat(2,1fr)} .fstep::after{display:none}
+    .dash,.dash-row{grid-template-columns:1fr}
+    .chips{grid-template-columns:repeat(2,1fr)}
     .topbar nav{display:none}
+    footer .wrap{grid-template-columns:1fr}
   }
   @media (max-width:640px){
-    .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:18px}
-    .hero .art{order:-1;margin:0 -20px}
-    .hero .copy{padding-bottom:44px}
-    .stats{margin-top:16px}
-    .stats,.steps{grid-template-columns:1fr}
+    .hero h1{font-size:38px}
+    .stats,.flow,.chips{grid-template-columns:1fr}
+    .stats{margin-top:-24px}
+    .band h2{font-size:30px}
+    .scale{display:none}
+    .rrow{grid-template-columns:22px 1fr auto;grid-template-areas:"no who pill" "no track track";row-gap:8px;column-gap:8px}
+    .rrow .no{grid-area:no} .rrow .who{grid-area:who;min-width:0} .rrow .track{grid-area:track;margin-right:40px} .rrow .pill{grid-area:pill}
+    .card{padding:16px} .sec-h h2{font-size:28px}
+    textarea{padding-right:18px;padding-bottom:70px}
+    .live .txt{display:none}
   }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -158,21 +261,22 @@
       <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 12.5l2.2 2.2 4.8-5"/></svg></span>
       Audit Planner
     </a>
-    <nav aria-label="Page sections"><a href="#askSection">Ask</a><a href="#how">How it decides</a><a href="#evidence">Evidence</a><a href="#method">Method</a></nav>
-    <span class="live"><i></i>Live data</span>
+    <nav aria-label="Page sections"><a href="#live">This week</a><a href="#how">How it decides</a><a href="#askSection">Ask</a><a href="#evidence">Evidence</a><a href="#method">Method</a></nav>
+    <span class="live" id="liveTag"><i></i><span class="txt" id="liveTxt">Live data</span></span>
   </div>
 </header>
 
 <section class="hero" id="top">
   <div class="wrap">
     <div class="copy">
-      <span class="eyebrow">Food Safety &amp; Quality · New York City</span>
-      <h1>Which outlets get this week’s <em>food-safety audits?</em></h1>
+      <span class="eyebrow"><i></i>Food Safety &amp; Quality · New York City</span>
+      <h1>Which outlets get this week’s <span class="grad">food-safety audits?</span></h1>
       <p class="lead">One auditor, 16 hours, nine outlets. The planner reads your Sheet, live weather and 311 complaints, applies a Decision Policy built from <b>45,494 NYC inspections</b>, and explains every number it used.</p>
       <div class="cta">
-        <button class="btn primary" id="heroAsk" type="button">Get this week’s plan →</button>
-        <a class="btn ghost" href="#how">How it decides</a>
+        <a class="btn primary" href="#live">See this week’s plan <span aria-hidden="true">→</span></a>
+        <button class="btn ghost" id="heroAsk" type="button">Ask the AI to explain it</button>
       </div>
+      <div class="trust"><span><b>Live</b> NYC Open Data</span><span><b>Live</b> Open-Meteo weather</span><span>Back-tested: <b>1.43×</b> chance</span></div>
     </div>
     <div class="art"><img class="banner" src="assets/banner.svg" alt="From big data to this week’s audits: a map of New York drawn from restaurant inspection results (red failed, green passed) feeds the risk index (segment rate × last city score × live heat), which ranks this week’s audits: four P1 outlets use 16 of 16 hours."></div>
   </div>
@@ -181,65 +285,112 @@
 <main>
   <div class="wrap">
     <div class="stats" aria-label="Key findings from the NYC data">
-      <div class="stat"><div class="n c">39.9%</div><p>of first city inspections fail (score 14 or more)</p><small>45,494 inspections, 2023–2026</small></div>
-      <div class="stat"><div class="n">1.80×</div><p>more likely to fail again after a failed visit</p><small>52.8% vs 29.3%</small></div>
-      <div class="stat"><div class="n g">42.1% vs 21.5%</div><p>pizza vs burgers: “fast food” is not one risk</p><small>first-inspection fail rate</small></div>
-      <div class="stat"><div class="n b">35.7%</div><p>of failures caught by the top-ranked quarter (25% by chance)</p><small>back-test on 21,732 later inspections</small></div>
+      <div class="stat reveal"><div class="ic" style="background:var(--coral-50)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0533D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div><div class="n" style="color:var(--coral)"><span class="count" data-to="39.9" data-dec="1">39.9</span>%</div><p>of first city inspections fail (score 14 or more)</p><small>45,494 inspections, 2023–2026</small></div></div>
+      <div class="stat reveal"><div class="ic" style="background:#EEF1F5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#132238" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><div><div class="n"><span class="count" data-to="1.80" data-dec="2">1.80</span>×</div><p>more likely to fail again after a failed visit</p><small>52.8% vs 29.3%</small></div></div>
+      <div class="stat reveal"><div class="ic" style="background:var(--green-50)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7C55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><div class="n" style="color:var(--green)"><span class="count" data-to="42.1" data-dec="1">42.1</span>% <span style="font-size:20px;color:var(--muted)">vs</span> <span class="count" data-to="21.5" data-dec="1">21.5</span>%</div><p>pizza vs burgers: “fast food” is not one risk</p><small>first-inspection fail rate</small></div></div>
+      <div class="stat reveal"><div class="ic" style="background:var(--blue-50)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F66C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><div><div class="n" style="color:var(--blue)"><span class="count" data-to="35.7" data-dec="1">35.7</span>%</div><p>of failures caught by the top-ranked quarter (25% by chance)</p><small>back-test on 21,732 later inspections</small></div></div>
     </div>
 
-    <div class="section-h" id="how"><h2>How it decides</h2><p>The code makes the ranking; the AI only explains it. A person makes the final call.</p></div>
-    <div class="steps">
-      <div class="step"><span class="tag">1</span><div class="ic g"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h3>Your Sheet</h3><p>Each outlet’s segment, last city score, hours needed and notes (HOLD, ESCALATE).</p></div>
-      <div class="step"><span class="tag">2</span><div class="ic s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C77700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Live signals</h3><p>3-day mean high from Open-Meteo; NYC 311 food-poisoning complaints by ZIP, as a flag only.</p></div>
-      <div class="step"><span class="tag">3</span><div class="ic b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F66C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Decision Policy</h3><p>Risk = segment rate × heat factor × history factor. P1, P2, P3, then 16 hours allocated by risk.</p></div>
-      <div class="step"><span class="tag">4</span><div class="ic c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8321F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>AI explains</h3><p>GPT-6 Luna answers your question using only these numbers, and names each source.</p></div>
+    <!-- ================= LIVE THIS WEEK ================= -->
+    <section class="sec" id="live">
+      <div class="sec-h">
+        <div><div class="kicker">Live · computed in your browser</div><h2>This week’s audit plan</h2><p>Recalculated from your Sheet, live Open-Meteo weather and NYC 311 every time the page opens. No AI is involved in these numbers.</p></div>
+        <div class="updated"><span class="small" id="updated">Reading live sources…</span><button class="refresh" id="refresh" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button></div>
+      </div>
+      <div id="dashRehearsal"></div>
+      <div class="dash">
+        <div class="card reveal">
+          <div class="card-h"><h3><span aria-hidden="true">📍</span> Where the audits go</h3><span class="tag">pins = our 9 outlets</span></div>
+          <div class="mapwrap"><img src="assets/nyc_map.svg" alt=""><svg id="pins" viewBox="0 0 600 600" role="img" aria-label="Map of the chain’s outlets in New York, coloured by priority level"></svg></div>
+          <div class="legend"><span><i style="background:var(--p1)"></i>P1 · audit this week</span><span><i style="background:var(--p2)"></i>P2</span><span><i style="background:var(--p3)"></i>P3 / hold</span><span><i style="background:#B9C7D6"></i>NYC restaurants (inspection data)</span></div>
+          <div class="route" id="route"></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-h"><h3><span aria-hidden="true">📊</span> Risk ranking</h3><span class="tag" id="rankTag">risk index = segment × heat × history</span></div>
+          <div class="scale" aria-hidden="true"><span></span><span></span><div class="axis" id="axis"></div><span></span></div>
+          <div class="rank" id="rank"><div class="skeleton" style="height:420px"></div></div>
+        </div>
+      </div>
+      <div class="dash-row">
+        <div class="card reveal">
+          <div class="card-h"><h3><span aria-hidden="true">🌡️</span> Live heat</h3><span class="tag">Open-Meteo · NYC</span></div>
+          <div class="bigt"><b id="t3">–</b><span class="small" id="t3sub">3-day mean high</span></div>
+          <div class="days" id="days"></div>
+          <div class="gauge" id="gauge"></div>
+          <p class="small" style="margin:10px 0 0">Heat changes the ranking, never the 16-hour capacity.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-h"><h3><span aria-hidden="true">⏱️</span> Audit hours</h3><span class="tag">capacity is fixed</span></div>
+          <div class="ringbox"><svg id="ring" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Audit hours used"></svg><div class="ringlist" id="ringlist"></div></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-h"><h3><span aria-hidden="true">📡</span> Live signals</h3><span class="tag">flags, not risk inputs</span></div>
+          <div class="sig" id="sig"><div class="skeleton" style="height:150px"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= HOW IT DECIDES (dark band) ================= -->
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="kicker">How it decides</div>
+      <h2 class="reveal">The code ranks. The AI explains. <em>A person decides.</em></h2>
+      <p class="sub reveal">Every number on this page comes from a fixed, tested Decision Policy. The AI never changes a level, an hour or a decision; it only explains them and names its sources.</p>
+      <div class="flow">
+        <div class="fstep reveal"><span class="num">01</span><div class="ic" style="background:rgba(24,168,107,.18)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7BE0B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h3>Your Sheet</h3><p>Each outlet’s segment, last city score, hours needed and notes (HOLD, ESCALATE).</p><span class="who data">Your data</span></div>
+        <div class="fstep reveal"><span class="num">02</span><div class="ic" style="background:rgba(245,158,11,.18)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FCC86B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Live signals</h3><p>3-day mean high from Open-Meteo; NYC 311 food-poisoning complaints by ZIP as a flag.</p><span class="who data">Live data</span></div>
+        <div class="fstep reveal"><span class="num">03</span><div class="ic" style="background:rgba(31,102,193,.25)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9CBF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Decision Policy</h3><p>Risk = segment rate × heat × history → P1, P2, P3 → 16 hours, highest risk first.</p><span class="who code">Code</span></div>
+        <div class="fstep reveal"><span class="num">04</span><div class="ic" style="background:rgba(224,83,61,.22)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7B2A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>AI explains</h3><p>GPT-6 Luna answers your question from these numbers only, naming each source.</p><span class="who ai">AI</span></div>
+      </div>
     </div>
+  </section>
 
-    <div class="section-h" id="askSection"><h2>Ask the planner</h2><p>Every answer reads the Sheet and live data again.</p></div>
-    <section class="card askcard">
-      <div class="warn"><span aria-hidden="true">⚠️</span><div><b>AI can make mistakes; a person makes the final decision.</b> The outlets and Sheet values are <b>fictional</b>. The evidence is public NYC data. Every number shows its source and time.</div></div>
-      <label for="q" class="small" style="display:block;margin-bottom:6px;font-weight:600;color:var(--ink)">Your question</label>
-      <textarea id="q" maxlength="600" placeholder="e.g. What should we do this week?"></textarea>
-      <div class="chips" id="chips">
-        <button data-q="What should we do this week? Give the level, the reason and the decision for every outlet, and explain how the 16 audit hours are shared.">This week's decision</button>
-        <button data-q="Why is QN-CK1 at that level? Show each number used and where it came from.">Why is QN-CK1 at that level?</button>
-        <button data-q="What changes when the rehearsal values in the Sheet are applied? Compare with normal operation.">What-if (rehearsal values)</button>
-        <button data-q="Which of our fast-food segments has the highest initial-inspection fail rate in NYC, and is it rising in the last 12 months?">Big data: highest-risk segment, rising?</button>
-        <button data-q="How does hot weather change the risk of failing an inspection, and what does that mean for our audits through the year?">Big data: how does heat change risk?</button>
-        <button data-q="Should we fire the manager at Cluck & Co Flushing?">Out-of-scope example</button>
+  <div class="wrap">
+    <!-- ================= ASK ================= -->
+    <section class="sec" id="askSection">
+      <div class="sec-h"><div><div class="kicker">Ask the planner</div><h2>Questions in plain English</h2><p>Each question re-reads the Sheet and live data, then the AI explains the computed result.</p></div></div>
+      <div class="console">
+        <div class="warn"><span aria-hidden="true">⚠️</span><div><b>AI can make mistakes; a person makes the final decision.</b> The outlets and Sheet values are <b>fictional</b>. The evidence is public NYC data. Every number shows its source and time.</div></div>
+        <div class="inputbox">
+          <label for="q" class="small" style="position:absolute;left:-9999px">Your question</label>
+          <textarea id="q" maxlength="600" placeholder="Ask anything about this week’s audits… e.g. What should we do this week?"></textarea>
+          <button class="ask" id="ask">Ask</button>
+        </div>
+        <div class="try">Try one</div>
+        <div class="chips" id="chips">
+          <button data-q="What should we do this week? Give the level, the reason and the decision for every outlet, and explain how the 16 audit hours are shared.">This week's decision</button>
+          <button data-q="Why is QN-CK1 at that level? Show each number used and where it came from.">Why is QN-CK1 at that level?</button>
+          <button data-q="What changes when the rehearsal values in the Sheet are applied? Compare with normal operation.">What-if (rehearsal values)</button>
+          <button data-q="Which of our fast-food segments has the highest initial-inspection fail rate in NYC, and is it rising in the last 12 months?">Big data: highest-risk segment, rising?</button>
+          <button data-q="How does hot weather change the risk of failing an inspection, and what does that mean for our audits through the year?">Big data: how does heat change risk?</button>
+          <button data-q="Should we fire the manager at Cluck & Co Flushing?">Out-of-scope example</button>
+        </div>
+        <span class="small" id="status"></span>
+        <section id="answerCard" hidden>
+          <div id="rehearsal"></div>
+          <div class="bubble"><div class="avatar" aria-hidden="true">AI</div><div class="body"><div class="answer" id="answer"></div><div class="meta" id="answerMeta"></div></div></div>
+        </section>
       </div>
-      <div class="askrow"><button class="ask" id="ask">Ask</button><span class="small" id="status"></span></div>
     </section>
 
-    <section class="card" id="glanceCard" hidden>
-      <h2><span class="dot"></span>This week at a glance</h2>
-      <div class="glance">
-        <div class="meter"><div class="sublabel" style="margin-top:0">Audit hours</div><div class="big" id="gHours"></div><div class="bar"><span id="gBar"></span></div><p id="gWx"></p></div>
-        <div><div class="sublabel" style="margin-top:0">Audit this week</div><div class="outlets" id="gGo"></div><div class="sublabel" style="margin-top:14px">Not this week</div><div class="outlets" id="gWait"></div></div>
+    <!-- ================= EVIDENCE ================= -->
+    <section class="sec" id="evidence">
+      <div class="sec-h"><div><div class="kicker">Evidence</div><h2>What was read, and when</h2></div></div>
+      <div class="sources" id="sources"><div class="small">Reading the Sheet and the live sources…</div></div>
+    </section>
+
+    <section class="sec">
+      <div class="card" id="tableCard" hidden>
+        <div class="card-h"><h3><span aria-hidden="true">🧮</span> The working: Decision Policy applied to every Sheet row</h3></div>
+        <p class="small" style="margin-top:0">Risk index = segment fail rate, adjusted for small samples (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
+        <div class="scroll"><table id="tbl"></table></div>
+        <p class="small" id="alloc"></p>
       </div>
     </section>
 
-    <section class="card" id="answerCard" hidden>
-      <h2><span class="dot" style="background:var(--coral)"></span>Answer</h2>
-      <div id="rehearsal"></div>
-      <div class="answer" id="answer"></div>
-      <div class="meta" id="answerMeta"></div>
-    </section>
-
-    <section class="card" id="evidence">
-      <h2><span class="dot" style="background:var(--sun)"></span>Evidence read at this question</h2>
-      <div class="sources" id="sources"><div class="small">Press <b>Ask</b> to read the Sheet and the live sources.</div></div>
-    </section>
-
-    <section class="card" id="tableCard" hidden>
-      <h2><span class="dot" style="background:var(--blue)"></span>The working: Decision Policy applied to every Sheet row</h2>
-      <p class="small">Risk index = segment fail rate, adjusted for small samples (stored big-data summary) × heat factor (live weather) × history factor (outlet's last city score). Levels: P1 ≥ <span id="tP75"></span>, P2 ≥ <span id="tP50"></span>, otherwise P3. Capacity <span id="cap"></span> h a week; allocated P1 then P2, highest risk first; tie-break: days since last internal audit, then outlet_id. Highlighted cells are rehearsal overrides.</p>
-      <div class="scroll"><table id="tbl"></table></div>
-      <p class="small" id="alloc"></p>
-    </section>
-
-    <section class="card" id="method">
-      <h2><span class="dot" style="background:var(--p3)"></span>Method and data</h2>
+    <section class="sec" id="method">
+      <div class="sec-h"><div><div class="kicker">Method</div><h2>Data and rules</h2></div></div>
       <details>
         <summary>Big-data summary the tool reads (no raw rows)</summary>
         <p class="small">Computed once from NYC DOHMH Restaurant Inspection Results (frozen download, 2 Dec 2026): 153,852 violation rows = 45,494 Cycle Initial inspections, Jan 2023 to Nov 2026. Notebook: <code>analysis/01_inspection_analysis.ipynb</code>.</p>
@@ -254,10 +405,17 @@
 </main>
 <footer>
   <div class="wrap">
-  Sources: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC DOHMH Restaurant Inspection Results</a> and
-  <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data) ·
-  <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
-  Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page). Banner map: one dot per restaurant, its latest Cycle Initial inspection 2023–2026 (random 9,000 of 21,668 with coordinates). Student project, National College of Ireland, 2026.
+    <div>
+      <span class="brand"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 12.5l2.2 2.2 4.8-5"/></svg></span>Audit Planner</span>
+      <p>Student project, National College of Ireland, 2026. Outlets and Sheet values are fictional. A person makes the final decision.</p>
+    </div>
+    <div>
+      Sources: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC DOHMH Restaurant Inspection Results</a> and
+      <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data) ·
+      <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+      Explanations by OpenAI GPT-6 Luna through a server-side proxy (no key in this page).
+      <p>Maps: one dot per restaurant in the NYC inspection data. Banner: latest Cycle Initial inspection 2023–2026 (random 9,000 of 21,668 with coordinates); live map: random 14,000 restaurant locations; outlet pins at the median restaurant location of their ZIP.</p>
+    </div>
   </div>
 </footer>
 
@@ -266,7 +424,7 @@
 "use strict";
 /* ---- configuration (no secrets here) ---- */
 const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj3ZhVgl1kBmMCdea_uBptcK7MCei9q7TN3ZVuS-ezj_7Cl-DdR8ZDvBstMXOE-wA_n-ffKVqmWNNq/pub?gid=1018761176&single=true&output=csv";
-const WORKER_URL = "https://audit-brain.benjaminmunashe.workers.dev/";   // set after deploying the Cloudflare Worker, e.g. https://audit-brain.<you>.workers.dev
+const WORKER_URL = "https://audit-brain.benjaminmunashe.workers.dev/";
 const PRICE_IN = 0.10, PRICE_OUT = 0.50;   // USD per 1M tokens, gpt-6-luna Standard tier (OpenAI pricing page), checked 3 Dec 2026
 const NYC = { lat: 40.71, lon: -74.01 };
 
@@ -274,17 +432,19 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = x => (x * 100).toFixed(1) + "%";
 const nowNY = () => new Date().toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }) + " (New York)";
+const timeNY = () => new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
 const todayNY = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 const daysAgoNY = n => { const d = new Date(todayNY() + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
 
 let STATIC = null;
 async function loadStatic() {
   if (STATIC) return STATIC;
-  const [segTxt, params, insTxt, policy] = await Promise.all([
+  const [segTxt, params, insTxt, policy, geo] = await Promise.all([
     fetch("data/segment_summary.csv").then(r => r.text()), fetch("data/policy_parameters.json").then(r => r.json()),
-    fetch("data/insight_register.csv").then(r => r.text()), fetch("data/decision_policy.md").then(r => r.text())]);
+    fetch("data/insight_register.csv").then(r => r.text()), fetch("data/decision_policy.md").then(r => r.text()),
+    fetch("data/zip_centroids.json").then(r => r.json()).catch(() => null)]);
   const segRows = AuditPolicy.parseCSV(segTxt);
-  STATIC = { seg: Object.fromEntries(segRows.map(r => [r.segment_key, r])), segRows, params, insights: AuditPolicy.parseCSV(insTxt), policy };
+  STATIC = { seg: Object.fromEntries(segRows.map(r => [r.segment_key, r])), segRows, params, insights: AuditPolicy.parseCSV(insTxt), policy, geo };
   return STATIC;
 }
 
@@ -343,21 +503,137 @@ function renderTable(out, sheetRows, S) {
   $("#tbl").innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
   $("#alloc").textContent = `Audit hours used: ${out.hours_used} of ${out.capacity_hours}.`;
   $("#tableCard").hidden = false;
-  renderGlance(out);
 }
 
-function renderGlance(out) {   // summary cards built from the same computed result as the table
-  const card = (r, go) => `<div class="ocard ${go ? "go " : ""}s${r.level ?? 3}"><div class="id">${esc(r.outlet_id)} ${r.level ? `<span class="lvl l${r.level}">P${r.level}</span>` : ""}</div>
-    <div class="nm">${esc(r.outlet_name || r.segment_key)}</div>
-    <div class="small">${r.risk === undefined ? "" : "risk " + r.risk.toFixed(3) + " · "}${r.hours ?? "?"} h</div><div class="d">${esc(r.decision)}</div></div>`;
-  const go = out.rows.filter(r => r.decision === "SCHEDULED"), wait = out.rows.filter(r => r.decision !== "SCHEDULED");
-  $("#gGo").innerHTML = go.length ? go.map(r => card(r, true)).join("") : '<div class="small">No outlet scheduled.</div>';
-  $("#gWait").innerHTML = wait.map(r => card(r, false)).join("");
-  $("#gHours").textContent = `${out.hours_used} of ${out.capacity_hours} h`;
-  $("#gBar").style.width = Math.min(100, 100 * out.hours_used / (out.capacity_hours || 1)) + "%";
-  const w = out.rows.find(r => r.t3 !== undefined && r.t3 !== null);
-  $("#gWx").textContent = w ? `3-day mean high ${w.t3} °C → ${w.heat_band} band, heat factor ×${w.heat_factor}` : "Live weather unavailable: heat factor 1.0";
-  $("#glanceCard").hidden = false;
+/* ---------- live dashboard (drawn from the same computed result as the table) ---------- */
+const LVL_COLOR = { 1: "#C8321F", 2: "#B54708", 3: "#55637A" };
+const decPill = r => {
+  const d = String(r.decision || "");
+  if (d === "SCHEDULED") return `<span class="pill go">✓ Audit · ${esc(r.hours)} h</span>`;
+  if (d.startsWith("DEFERRED")) return `<span class="pill next">Next week</span>`;
+  if (d.startsWith("HOLD")) return `<span class="pill hold">On hold</span>`;
+  if (d.startsWith("NOT THIS WEEK")) return `<span class="pill rout">Routine</span>`;
+  return `<span class="pill bad">Check</span>`;
+};
+
+function renderRank(out, S) {
+  const MAX = 0.75, th = S.params.tier_thresholds_adj_rate, at = v => Math.min(100, 100 * v / MAX);
+  $("#axis").innerHTML = `<span style="left:${at(th.medium_from_P50)}%;transform:translateX(calc(-100% - 6px));color:${LVL_COLOR[2]}">P2 ≥ ${th.medium_from_P50.toFixed(3)}</span><span style="left:${at(th.high_from_P75)}%;transform:translateX(6px);color:${LVL_COLOR[1]}">P1 ≥ ${th.high_from_P75.toFixed(3)}</span>`;
+  const rows = [...out.rows].sort((a, b) => (b.risk ?? -1) - (a.risk ?? -1));
+  $("#rank").innerHTML = rows.map((r, i) => {
+    const go = r.decision === "SCHEDULED", hold = String(r.decision).startsWith("HOLD"), lv = r.level ?? 3;
+    const risk = r.risk === undefined ? null : r.risk;
+    return `<div class="rrow ${go ? "go" : ""}" title="${esc(r.outlet_name)} · ${esc(r.decision)}">
+      <span class="no">${i + 1}</span>
+      <div class="who"><b>${esc(r.outlet_id)} ${r.level ? `<span class="lvl l${lv}">P${lv}</span>` : ""}</b><span class="nm">${esc(r.outlet_name)}</span></div>
+      <div class="track"><div class="fill ${hold ? "hold" : ""}" data-w="${risk === null ? 0 : at(risk)}" style="background:${LVL_COLOR[lv]}"></div>
+        <span class="th" style="left:${at(th.medium_from_P50)}%;border-color:${LVL_COLOR[2]}"></span><span class="th" style="left:${at(th.high_from_P75)}%;border-color:${LVL_COLOR[1]}"></span>
+        <span class="val" data-l="${risk === null ? 0 : at(risk)}" style="left:0">${risk === null ? "n/a" : risk.toFixed(3)}</span></div>
+      ${decPill(r)}</div>`;
+  }).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll("#rank .fill").forEach(f => f.style.width = f.dataset.w + "%");
+    document.querySelectorAll("#rank .val").forEach(v => v.style.left = v.dataset.l + "%");
+  }));
+}
+
+function renderMap(out, S) {
+  const g = S.geo; if (!g) { $("#pins").innerHTML = ""; return; }
+  const P = g.projection, proj = (lat, lon) => [P.pad + (lon - P.lon0) * P.k * P.scale, P.pad + (P.lat1 - lat) * P.scale];
+  let svg = Object.entries(g.boroughs).map(([b, [la, lo]]) => { const [x, y] = proj(la, lo);
+    const dx = b === "Manhattan" ? -62 : b === "Bronx" ? 10 : b === "Staten Island" ? 0 : b === "Queens" ? 95 : -10;
+    const dy = b === "Manhattan" ? -40 : b === "Bronx" ? -36 : b === "Staten Island" ? -46 : b === "Queens" ? 40 : 54;
+    return `<text x="${(x + dx).toFixed(0)}" y="${(y + dy).toFixed(0)}" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="2" fill="#8C9BAE">${esc(b.toUpperCase())}</text>`; }).join("");
+  const pins = out.rows.map(r => { const c = g.zips[String(r.zip || "").slice(0, 5)]; return c ? { r, xy: proj(c[0], c[1]) } : null; }).filter(Boolean)
+    .sort((a, b) => (a.r.decision === "SCHEDULED") - (b.r.decision === "SCHEDULED"));
+  const placed = [];
+  pins.forEach(({ r, xy: [x, y] }) => {
+    const lv = r.level ?? 3, col = LVL_COLOR[lv], go = r.decision === "SCHEDULED", w = 8 * String(r.outlet_id).length + 12;
+    let lx = x + 14, ly = y - 12;   // label box: try right, left, below, above
+    for (const [ox, oy] of [[14, -12], [-14 - w, -12], [-w / 2, 14], [-w / 2, -40]]) {
+      const bx = x + ox, by = y + oy, hit = placed.some(p => bx < p[0] + p[2] && bx + w > p[0] && by < p[1] + 24 && by + 24 > p[1]);
+      if (!hit) { lx = bx; ly = by; break; }
+    }
+    placed.push([lx, ly, w]);
+    svg += `<g class="pin"><title>${esc(r.outlet_id)} · ${esc(r.outlet_name)} · ${r.level ? "P" + lv : ""} · ${esc(r.decision)}${r.risk !== undefined ? " · risk " + r.risk.toFixed(3) : ""}</title>
+      ${go ? `<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${col}"/>` : ""}
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${go ? 10 : 8}" fill="${col}" stroke="#fff" stroke-width="3"/>
+      ${go ? `<path d="M${(x - 4).toFixed(1)} ${y.toFixed(1)}l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+      <rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="24" rx="7" fill="#fff" stroke="${col}" stroke-width="1.5"/>
+      <text x="${(lx + w / 2).toFixed(1)}" y="${(ly + 16.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${col}">${esc(r.outlet_id)}</text></g>`;
+  });
+  $("#pins").innerHTML = svg;
+  const go = out.rows.filter(r => r.decision === "SCHEDULED");
+  const boro = r => String(r.segment_key || "").split("|")[0].replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  const nb = new Set(go.map(boro)).size;
+  $("#route").innerHTML = go.length ? `<b>${go.length} audit${go.length > 1 ? "s" : ""} this week across ${nb} borough${nb > 1 ? "s" : ""}</b>, highest risk first:<ol>${go.map(r => `<li><b>${esc(r.outlet_id)}</b> · ${esc(boro(r))}</li>`).join("")}</ol>` : "<b>No audits scheduled this week.</b>";
+}
+
+function renderWeather(wx, out, S) {
+  const bands = S.params.heat_bands_t3_celsius, names = Object.keys(bands);
+  const cur = out.rows.find(r => r.t3 !== undefined && r.t3 !== null && r.t3_source === "live Open-Meteo");
+  if (!wx.ok) { $("#t3").textContent = "n/a"; $("#t3sub").textContent = "live weather unavailable: heat factor 1.0 (rule 6)"; $("#days").innerHTML = ""; }
+  else {
+    $("#t3").textContent = wx.v.t3 + " °C"; $("#t3sub").textContent = "3-day mean high, New York";
+    const lo = -10, hi = 38;
+    $("#days").innerHTML = wx.v.days.map(d => { const dt = new Date(d.date + "T12:00:00Z");
+      return `<div class="day"><span class="t">${d.tmax_c}°</span><div class="bar" data-h="${Math.max(6, 100 * (d.tmax_c - lo) / (hi - lo))}"></div><span class="d">${dt.toLocaleDateString("en-US", { weekday: "short", day: "numeric", timeZone: "UTC" })}</span></div>`; }).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#days .bar").forEach(b => b.style.height = b.dataset.h + "%")));
+  }
+  const band = cur ? cur.heat_band : null;
+  $("#gauge").innerHTML = names.map(n => `<div class="${n === band ? "on" : ""}">${esc(n.replace("<=", "≤").replace("C", " °C"))}<small>×${bands[n].fail_factor}</small></div>`).join("");
+}
+
+function renderRing(out) {
+  const go = out.rows.filter(r => r.decision === "SCHEDULED"), cap = out.capacity_hours || 16, R = 58, C = 2 * Math.PI * R;
+  const shades = ["#0A6345", "#0E7C55", "#18A86B", "#4CC48D", "#86DDB5", "#B7ECD2"];
+  let off = 0, arcs = "";
+  go.forEach((r, i) => { const len = C * Number(r.hours) / cap, gap = go.length > 1 ? 3 : 0;
+    arcs += `<circle cx="75" cy="75" r="${R}" fill="none" stroke="${shades[i % shades.length]}" stroke-width="16" stroke-dasharray="${Math.max(0, len - gap).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 75 75)"><title>${esc(r.outlet_id)}: ${esc(r.hours)} h</title></circle>`; off += len; });
+  $("#ring").innerHTML = `<circle cx="75" cy="75" r="${R}" fill="none" stroke="#EEF1F5" stroke-width="16"/>${arcs}
+    <text x="75" y="72" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="26" font-weight="800" fill="#132238">${out.hours_used}/${cap}</text>
+    <text x="75" y="93" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#5D6B7E">hours used</text>`;
+  $("#ring").setAttribute("aria-label", `Audit hours used: ${out.hours_used} of ${cap}`);
+  const deferred = out.rows.filter(r => String(r.decision).startsWith("DEFERRED"));
+  $("#ringlist").innerHTML = go.map((r, i) => `<div><i style="background:${shades[i % shades.length]}"></i><b>${esc(r.outlet_id)}</b><span class="small">${esc(r.hours)} h</span></div>`).join("")
+    + (deferred.length ? `<div class="small" style="margin-top:4px">Waiting: ${deferred.map(r => esc(r.outlet_id)).join(", ")} (no hours left)</div>` : "");
+}
+
+function renderSignals(sheet, c311, out) {
+  const flagged = out.rows.filter(r => r.investigate);
+  $("#sig").innerHTML = `
+    <div class="row"><div class="ic" style="background:var(--coral-50)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E0533D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+      <div><b class="v">${c311.ok ? c311.v.total : "n/a"}</b> <span class="small">311 food-poisoning complaints citywide, last 7 days</span></div></div>
+    <div class="flags">${flagged.length ? flagged.map(r => `<span>${esc(r.outlet_id)} · ${r.complaints_311_7d}</span>`).join("") : '<span style="background:#EEF1F5;color:#46546A">no outlet ZIP flagged</span>'}</div>
+    <p class="small" style="margin:0">Investigate flag only: complaint spikes did not predict failures (40.1% vs 39.8%).</p>
+    <div class="row"><div class="ic" style="background:var(--green-50)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7C55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
+      <div><b class="v">${sheet.ok ? sheet.v.rows.length : "n/a"}</b> <span class="small">outlets read from your Sheet${sheet.ok ? " at " + esc(timeNY()) : ""}</span></div></div>`;
+}
+
+function renderDash(r) {
+  renderRank(r.out, r.S); renderMap(r.out, r.S); renderWeather(r.wx, r.out, r.S); renderRing(r.out); renderSignals(r.sheet, r.c311, r.out);
+  $("#dashRehearsal").innerHTML = r.out.rehearsal ? '<div class="rehearsal">REHEARSAL: rehearsal columns in the Sheet are filled. This plan is a what-if, not normal operation.</div>' : "";
+  $("#updated").textContent = `Updated ${timeNY()} New York · ${r.out.hours_used} of ${r.out.capacity_hours} audit hours planned`;
+  $("#liveTxt").textContent = `Live · ${r.wx.ok ? r.wx.v.t3 + " °C · " : ""}${timeNY()}`;
+}
+
+/* read everything, apply the policy, draw the page; returns what ask() needs */
+async function compute() {
+  const S = await loadStatic();
+  const [sheet, wx, c311] = (await Promise.allSettled([readSheet(), readWeather(), read311()]))
+    .map(p => p.status === "fulfilled" ? { ok: true, v: p.value } : { ok: false, err: String(p.reason?.message || p.reason) });
+  renderSources(sheet, wx, c311, S);
+  if (!sheet.ok) {
+    $("#updated").textContent = "The Sheet could not be read: no recommendation (policy rule 6).";
+    $("#rank").innerHTML = `<p class="small"><b>No recommendation:</b> the Sheet could not be read, so the policy cannot be applied (rule 6). ${esc(sheet.err)}</p>`;
+    return { S, sheet, wx, c311, out: null };
+  }
+  const today = todayNY();
+  const out = AuditPolicy.decide(sheet.v.rows, S.seg, S.params, { t3: wx.ok ? wx.v.t3 : null, c311: c311.ok ? c311.v.byZip : null }, today);
+  renderTable(out, sheet.v.rows, S);
+  const res = { S, sheet, wx, c311, out, today };
+  renderDash(res);
+  return res;
 }
 
 function md(text) {   // tiny, safe markdown: escape first, then **bold**, `code`, headings, bullet lists and pipe tables
@@ -392,14 +668,8 @@ async function ask() {
   const question = $("#q").value.trim() || "What should we do this week?";
   $("#ask").disabled = true; document.body.classList.add("busy"); $("#status").textContent = " Reading the Sheet and the live sources…";
   try {
-    const S = await loadStatic();
-    const [sheet, wx, c311] = (await Promise.allSettled([readSheet(), readWeather(), read311()]))
-      .map(p => p.status === "fulfilled" ? { ok: true, v: p.value } : { ok: false, err: String(p.reason?.message || p.reason) });
-    renderSources(sheet, wx, c311, S);
-    if (!sheet.ok) { $("#answerCard").hidden = false; $("#answer").innerHTML = "<p><b>No recommendation:</b> the Sheet could not be read, so the policy cannot be applied (rule 6).</p>"; return; }
-    const today = todayNY();
-    const out = AuditPolicy.decide(sheet.v.rows, S.seg, S.params, { t3: wx.ok ? wx.v.t3 : null, c311: c311.ok ? c311.v.byZip : null }, today);
-    renderTable(out, sheet.v.rows, S);
+    const { S, sheet, wx, c311, out, today } = await compute();
+    if (!out) { $("#answerCard").hidden = false; $("#answer").innerHTML = "<p><b>No recommendation:</b> the Sheet could not be read, so the policy cannot be applied (rule 6).</p>"; return; }
     // In a rehearsal, also compute normal operation (same Sheet and live data, rehearsal columns ignored) so the what-if can be compared
     const normal = out.rehearsal ? AuditPolicy.decide(sheet.v.rows.map(r => ({ ...r, override_temp_c: "", override_audit_hours: "" })), S.seg, S.params,
       { t3: wx.ok ? wx.v.t3 : null, c311: c311.ok ? c311.v.byZip : null }, today) : null;
@@ -419,9 +689,9 @@ async function ask() {
         parameters: S.params, segments: S.segRows, insight_register: S.insights }
     };
     $("#answerCard").hidden = false; $("#answerMeta").textContent = "";
-    if (!WORKER_URL) { $("#answer").innerHTML = "<p>The AI explanation service is not configured yet. The computed decision below is complete and follows the policy.</p>"; return; }
+    if (!WORKER_URL) { $("#answer").innerHTML = "<p>The AI explanation service is not configured yet. The computed decision above is complete and follows the policy.</p>"; return; }
     $("#status").textContent = " Asking the AI to explain the computed result…";
-    const t0 = Date.now(), tick = setInterval(() => { $("#answer").innerHTML = `<p class='small'>The AI is checking the numbers… ${Math.round((Date.now() - t0) / 1000)} s (the decision above is already complete)</p>`; }, 500);
+    const t0 = Date.now(), tick = setInterval(() => { $("#answer").innerHTML = `<p class='small'>The AI is checking the numbers… ${Math.round((Date.now() - t0) / 1000)} s (the plan above is already complete)</p>`; }, 500);
     let r;
     try { r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, context, asked_at: nowNY(), stream: true }) }); }
     catch (e) { clearInterval(tick); throw e; }
@@ -442,7 +712,7 @@ async function ask() {
       $("#answer").innerHTML = md(text || (fin.finish_reason === "length" ? "(answer cut off: output limit reached)" : "(no answer returned)"));
     } else {   // older Worker without streaming: whole answer at once
       const j = await r.json().catch(() => ({})); clearInterval(tick);
-      if (!r.ok) { $("#answer").innerHTML = `<p><b>The AI service did not answer</b> (${esc(j.error || r.status)}). The computed decision below still follows the policy.</p>`; return; }
+      if (!r.ok) { $("#answer").innerHTML = `<p><b>The AI service did not answer</b> (${esc(j.error || r.status)}). The computed plan above still follows the policy.</p>`; return; }
       $("#answer").innerHTML = md(j.answer); fin = j;
     }
     const u = fin.usage || {}, tin = u.input_tokens || 0, tout = u.output_tokens || 0;   // output includes billed hidden reasoning tokens
@@ -452,17 +722,39 @@ async function ask() {
   } finally { $("#ask").disabled = false; document.body.classList.remove("busy"); $("#status").textContent = ""; }
 }
 
+/* ---------- motion: reveal on scroll, count-up numbers ---------- */
+function countUp(el) {
+  const to = Number(el.dataset.to), dec = Number(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+(function motion() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("on")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); e.target.querySelectorAll(".count").forEach(countUp); io.unobserve(e.target); } }), { threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+  setTimeout(() => els.forEach(e => e.classList.add("on")), 3000);   // never leave content hidden (e.g. full-page screenshots)
+})();
+
+/* ---------- wiring ---------- */
 $("#ask").addEventListener("click", ask);
 $("#heroAsk").addEventListener("click", () => {
   $("#q").value = document.querySelector("#chips button").dataset.q;
   document.getElementById("askSection").scrollIntoView({ behavior: "smooth" }); ask();
 });
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("#q").value = b.dataset.q; ask(); } });
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+$("#refresh").addEventListener("click", async () => {
+  const b = $("#refresh"); b.classList.add("spin"); b.disabled = true;
+  try { await compute(); } catch (e) { $("#updated").textContent = "Could not refresh: " + e.message; } finally { b.classList.remove("spin"); b.disabled = false; }
+});
 loadStatic().then(S => {
   $("#insights").innerHTML = `<table><thead><tr><th>Insight</th><th>Question</th><th>Answer</th><th>How checked</th><th>What it changes</th></tr></thead><tbody>${
     S.insights.map(i => `<tr><td>${esc(i.id)}</td><td>${esc(i.question)}</td><td>${esc(i["answer (number)"])}</td><td>${esc(i["how checked"])}</td><td>${esc(i["what it changes"])}</td></tr>`).join("")}</tbody></table>`;
   $("#policy").textContent = S.policy;
 }).catch(e => { $("#insights").textContent = "Could not load the stored summary: " + e.message; });
+compute().catch(e => { $("#updated").textContent = "Could not read the live sources: " + e.message; });   // the plan appears without asking the AI
 </script>
 </body>
 </html>
